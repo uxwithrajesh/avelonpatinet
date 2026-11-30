@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aevlo Health – one continuous story</title>
+
+<style>
+:root{--bg:transparent;--ink:#111111;--teal:#4f7ff4;--drift:#8fb1ff;--muted:#5b6678;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1826;--ink:#f3f6ff;--teal:#83aaff;--drift:#a7c2ff;--muted:#9aa6b8}}
+:root[data-theme="dark"]{--bg:#0f1826;--ink:#f3f6ff;--teal:#83aaff;--drift:#a7c2ff;--muted:#9aa6b8}
+html,body{margin:0;width:100%;height:100%;min-height:100%;background:transparent}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;height:100%;box-sizing:border-box;padding:clamp(8px,2vw,20px);padding-top:clamp(36px,6vh,52px);gap:clamp(3px,1vw,10px);overflow:hidden}
+.caps{position:relative;width:min(860px,100%);height:clamp(68px,14vw,112px);text-align:center;flex:0 0 auto}
+.caps div{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.caps div.on{opacity:1;transition-delay:.35s}
+.caps h1{margin:0;font-size:clamp(17px,3.3vw,38px);line-height:1.15;font-weight:800}
+.caps p{margin:6px auto 0;max-width:34em;font-size:clamp(12px,2vw,21px);line-height:1.3;color:var(--muted)}
+svg{width:min(860px,100%);height:auto;max-height:calc(100% - 112px);display:block;overflow:visible;flex:0 1 auto;min-height:0}
+.pin{fill:var(--bg);stroke:var(--ink);stroke-width:4}
+.lab{font-size:20px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.mut{font-size:19px;fill:var(--muted);text-anchor:middle}
+.tl{font-size:20px;font-weight:600;fill:var(--teal);text-anchor:middle}
+.disc{fill:url(#discG);stroke:#fff;stroke-width:3;filter:drop-shadow(0 10px 18px rgba(31,79,255,.28))}.tint{filter:brightness(0) saturate(100%) invert(14%) sepia(60%) saturate(3300%) hue-rotate(222deg) brightness(92%)}
+.chip rect{fill:var(--drift)}
+.chip text{font-size:18px;font-weight:600;fill:#fff;text-anchor:middle}
+.leg{fill:none;stroke:var(--ink);stroke-width:26;stroke-linecap:round;stroke-dasharray:1 1;visibility:hidden}
+.word{font-weight:800;font-size:104px;fill:var(--ink);letter-spacing:2px}
+.sub{font-weight:300;font-size:34px;fill:var(--ink);letter-spacing:19px}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:600px){.lab{font-size:25px}.mut{font-size:22px}.tl{font-size:23px}.chip text{font-size:20px}.word{font-size:110px}.sub{font-size:32px;letter-spacing:12px}}
+
+body{position:relative;padding:0;gap:0;display:block;font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body>svg{position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:hidden} .caps{position:absolute;z-index:1;top:clamp(12px,5%,28px);left:6%;width:88%;height:auto;min-height:65px;transition:opacity .3s}.caps h1{font-size:clamp(16px,3.3vw,27px);color:#14243a}.caps p{font-size:clamp(11px,2.4vw,15px);line-height:1.35}.replay{position:absolute;z-index:3;bottom:16px;left:50%;transform:translateX(-50%);border:1px solid #cbd9f2;background:#fff9;color:#3156a9;padding:8px 14px;border-radius:999px;font:600 12px system-ui;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s}.replay.ready{opacity:1;visibility:visible}.person-icon .disc{filter:drop-shadow(0 5px 8px #2856ac35)}.person-icon image{filter:none}.role-label{font-size:24px;fill:#14243a} .pin{fill:#f6f9ff} @media(max-width:420px){.caps{top:15px}.replay{bottom:12px}}
+body{background:radial-gradient(ellipse at 75% 25%,#dae7ff,transparent 65%),linear-gradient(145deg,#f9fbff,#edf3ff)}
+
+/* Refined type and care-team spacing */
+.caps{top:clamp(16px,5%,32px);left:8%;width:84%}.caps h1{color:#14243a;line-height:1.18;letter-spacing:-.035em}.caps h1 span{color:#2356f6}.caps p{color:#536784;margin-top:9px;line-height:1.5}.role-label{font-size:21px;fill:#14243a}.person-icon .disc{filter:drop-shadow(0 4px 7px #2856ac25)}
+body>svg{top:10%;height:86%;left:3%;width:94%}
+@media(max-width:480px){.caps{top:16px}.caps h1{font-size:19px}.caps p{font-size:12px}.role-label{font-size:23px}body>svg{top:15%;height:80%;left:2%;width:96%}}
+
+/* Continuous story: one stable canvas, timed typography and shared motion. */
+:root{--ink:#14243a;--muted:#536784}
+body{background:transparent;isolation:isolate}
+.caps{top:clamp(12px,5%,28px);left:6%;width:88%;height:clamp(84px,24%,120px);min-height:0;pointer-events:none;transition:none}
+.caps>div,.caps>div.on{opacity:0;transition:none;transition-delay:0;transform:translate3d(0,8px,0);will-change:opacity,transform}
+.caps h1{font-size:clamp(16px,3.1vw,27px);line-height:1.18;color:#14243a;letter-spacing:-.035em}
+.caps h1 span{color:#2356f6}.caps p{margin:8px auto 0;max-width:33em;line-height:1.42;color:#536784}
+body>svg{top:0;left:3%;width:94%;height:100%;max-height:none;overflow:hidden;transform:translateY(var(--story-offset,0%));will-change:transform}
+.story-controls{position:absolute;z-index:3;bottom:12px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.story-controls .replay{position:static;transform:none;left:auto;right:auto;bottom:auto;white-space:nowrap;font-size:11px;padding:8px 12px;pointer-events:auto;box-shadow:0 4px 16px #3156a90a;transition:opacity .35s,background .2s,color .2s}
+.story-controls .replay:hover{background:#fff;color:#2356f6}
+.story-controls #skip{display:none}
+body.preview .story-controls #skip{display:block}
+body.preview{background:radial-gradient(ellipse at 75% 25%,#dae7ff,transparent 65%),linear-gradient(145deg,#f9fbff,#edf3ff)}
+@media(max-width:480px){.caps{top:15px;left:5%;width:90%}.caps h1{font-size:19px}.caps p{font-size:12px}.story-controls{bottom:9px}}
+@media(max-height:360px) and (min-width:600px){.caps{top:8px}.caps h1{font-size:19px}.caps p{font-size:12px;margin-top:4px}body>svg{top:12%;height:78%}}
+@media(prefers-reduced-motion:reduce){.caps>div,body>svg,.story-controls .replay{will-change:auto;transition:none}}
+
+#pins .pin{fill:#f6f9ff;stroke-width:4} #pins .lab{fill:#14243a}
+</style>
+</head>
+<body>
+<div class="caps" id="caps">
+  <div><h1>Today, care happens in visits.</h1><p>A few appointments a year.</p></div>
+  <div><h1>Between visits, things change quietly.</h1><p>Blood pressure, weight and blood sugar can drift, and no one is looking.</p></div>
+  <div><h1>Aevlo stays with you.</h1><p>A doctor and a navigator, between appointments too.</p></div>
+  <div><h1>So changes are noticed earlier.</h1><p>They are discussed, and the plan is adjusted with your doctor.</p></div>
+  <div><h1>A lifelong <span>health relationship.</span></h1><p>Healthcare happens in visits. Health happens every day.</p></div>
+</div>
+<svg viewBox="0 0 900 400" role="img" aria-label="One continuous story: a health line passes through visits and drifts between them; a doctor and navigator arrive, notice the change and steady the line; they settle into the bottom of the A symbol as two pillars, the health line becomes the wave, and the centered Aevlo Health logo forms smoothly.">
+  <defs><linearGradient id="discG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe0ff"/></linearGradient></defs>
+  <line id="base" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <g id="chips"></g>
+  <text class="mut" id="nobody" x="295" y="335">Nobody is looking</text>
+  <line id="nobodyGuide" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <path id="line" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="dots"></g>
+  <g id="pins"></g>
+  <circle id="ring" r="11" fill="none" stroke="var(--teal)" stroke-width="4"/>
+  <circle id="mark" r="9" fill="var(--teal)"/>
+  <text class="tl" id="t1">Change noticed early</text>
+  <line id="noticedGuide" stroke="var(--teal)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <text class="tl" id="t2" text-anchor="middle">Plan adjusted with your doctor</text>
+
+
+<g id="finalLogo" transform="translate(160 200) scale(2.8) translate(-125 -253.5)"><path id="logoLegLeft" opacity="0" visibility="hidden" d="M89 290 L118 226 C120 221.5 122.5 219.25 125 219.25" fill="none" stroke="#14243A" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"></path><path id="logoLegRight" opacity="0" visibility="hidden" d="M161 290 L132 226 C130 221.5 127.5 219.25 125 219.25" fill="none" stroke="#14243A" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"></path><path id="logoWord" opacity="0" d="M211.8330078125 248.8203125H200.369140625L198.56005859375 254.0H191.1904296875L201.72119140625 225.56884765625H210.4619140625L220.99267578125 254.0H213.623046875ZM202.197265625 243.54541015625H209.98583984375L206.10107421875 232.23388671875Z M224.766078125 225.56884765625H244.55172265625V231.1103515625H232.09762109375V236.404296875H243.809046875V241.94580078125H232.09762109375V248.45849609375H244.97066796875V254.0H224.766078125Z M248.0134296875 225.56884765625H255.38305859375L262.92407421875 246.55419921875L270.446046875 225.56884765625H277.81567578125L267.2849140625 254.0H258.54419140625Z M281.589078125 225.56884765625H288.92062109375V248.45849609375H301.79366796875V254.0H281.589078125Z M319.4193828125 230.36767578125Q316.0678203125 230.36767578125 314.22065234375 232.84326171875Q312.373484375 235.31884765625 312.373484375 239.81298828125Q312.373484375 244.2880859375 314.22065234375 246.763671875Q316.0678203125 249.2392578125 319.4193828125 249.2392578125Q322.78998828125 249.2392578125 324.63715625 246.763671875Q326.48432421875 244.2880859375 326.48432421875 239.81298828125Q326.48432421875 235.31884765625 324.63715625 232.84326171875Q322.78998828125 230.36767578125 319.4193828125 230.36767578125ZM319.4193828125 225.0546875Q326.2748515625 225.0546875 330.1596171875 228.9775390625Q334.0443828125 232.900390625 334.0443828125 239.81298828125Q334.0443828125 246.70654296875 330.1596171875 250.62939453125Q326.2748515625 254.55224609375 319.4193828125 254.55224609375Q312.58295703125 254.55224609375 308.688669921875 250.62939453125Q304.7943828125 246.70654296875 304.7943828125 239.81298828125Q304.7943828125 232.900390625 308.688669921875 228.9775390625Q312.58295703125 225.0546875 319.4193828125 225.0546875Z" fill="#14243A"></path><path id="logoSub" opacity="0" d="M195.66845703125 270.60693359375H197.34521484375V275.68701171875H203.43798828125V270.60693359375H205.11474609375V283.0H203.43798828125V277.09814453125H197.34521484375V283.0H195.66845703125Z M213.65245703125 270.60693359375H221.48839453125V272.01806640625H215.32921484375V275.68701171875H221.2310703125V277.09814453125H215.32921484375V281.5888671875H221.63780859375V283.0H213.65245703125Z M233.738546875 272.2587890625 231.4641328125 278.42626953125H236.02126171875ZM232.7922578125 270.60693359375H234.69313671875L239.41628125 283.0H237.6731171875L236.5442109375 279.82080078125H230.95778515625L229.82887890625 283.0H228.0608125Z M246.42445703125 270.60693359375H248.10121484375V281.5888671875H254.1358828125V283.0H246.42445703125Z M259.3751953125 270.60693359375H269.85908203125V272.01806640625H265.45966796875V283.0H263.774609375V272.01806640625H259.3751953125Z M276.68045703125 270.60693359375H278.35721484375V275.68701171875H284.44998828125V270.60693359375H286.12674609375V283.0H284.44998828125V277.09814453125H278.35721484375V283.0H276.68045703125Z" fill="#14243A"></path></g><g id="people"></g></svg>
+<div class="story-controls"><button class="replay ready" id="skip" type="button">View logo transition</button><button class="replay" id="replay" type="button" aria-label="Replay care story">↻ <span>Replay story</span></button></div>
+<script>
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const smooth=x=>{x=clamp(x);return x*x*x*(x*(x*6-15)+10)};
+// All captions share the exact same clock as the SVG. No chapter DOM swaps,
+// no transition-delay queues, no blank slides, and no reflow between chapters.
+const beats=[0,4.2,8.6,12.6,17.6,22.45];
+function renderCaptions(t){
+  for(let i=0;i<caps.length;i++){
+    const first=i===0, last=i===caps.length-1;
+    const enter=first?smooth(t/.7):smooth((t-beats[i]+.28)/.92);
+    const exit=last?smooth((t-21.65)/1.15):smooth((t-beats[i+1]+.7)/.96);
+    const a=enter*(1-exit);
+    caps[i].style.opacity=a.toFixed(4);
+    caps[i].style.transform=`translate3d(0,${(10*(1-enter)-9*exit).toFixed(2)}px,0)`;
+    caps[i].setAttribute('aria-hidden',a<.45?'true':'false');
+  }
+}
+
+const V=[.1,.5,.9],N=140,ND=30,END=27;
+const mixColor=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')})`;
+// A single continuous health line becomes the wave in the actual brand mark.
+const wave=[[104,266],[120,253],[131,279],[148,264]];
+const cubic=(u,i)=>{const v=1-u;return v*v*v*wave[0][i]+3*v*v*u*wave[1][i]+3*v*u*u*wave[2][i]+u*u*u*wave[3][i]};
+const mk=(p,h)=>{const g=document.createElementNS(NS,'g');g.innerHTML=h;p.appendChild(g);return g};
+const pins=V.map(()=>mk($('pins'),'<circle class="pin" r="13"/><text class="lab" y="40">Visit</text>'));
+const chips=[['Blood pressure ↑',190],['Weight ↑',120],['Blood sugar ↑',160]].map(([t,w],i)=>mk($('chips'),`<rect width="${w}" height="34" rx="17"/><text x="${w/2}" y="23">${t}</text>`));
+chips.forEach(g=>g.setAttribute('class','chip'));
+const dots=Array.from({length:ND},()=>{const c=document.createElementNS(NS,'circle');c.setAttribute('r',4.5);c.setAttribute('fill','var(--teal)');$('dots').appendChild(c);return c});
+const people=[
+  mk($('people'),'<g class="person-icon"><circle class="disc" cx="0" cy="-50" r="43"/><circle cx="0" cy="-50" r="43" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.5" stroke-dasharray="89 300" transform="rotate(-130 0 -50)"/><image x="-24" y="-74" width="48" height="48" href="images/doctor-icon.svg" preserveAspectRatio="xMidYMid meet"/></g><text class="lab role-label" y="12" style="font-weight:600">Doctor</text>'),
+  mk($('people'),'<g class="person-icon"><circle class="disc" cx="0" cy="-50" r="43"/><circle cx="0" cy="-50" r="43" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="1.5" stroke-dasharray="89 300" transform="rotate(-130 0 -50)"/><image x="-24" y="-74" width="48" height="48" href="images/navigator-icon.svg" preserveAspectRatio="xMidYMid meet"/></g><text class="lab role-label" y="12" style="font-weight:600">Navigator</text>')
+];
+const caps=[...$('caps').children];
+const legs=[$('logoLegLeft'),$('logoLegRight')],legLengths=legs.map(p=>p.getTotalLength());
+// Draw real, open partial paths instead of dashed full paths. A round dash cap
+// can otherwise show a stray dot at the far end even before the pen arrives.
+const legGeometry=[[[89,290],[118,226],[120,221.5],[122.5,219.25],[125,219.25]],[[161,290],[132,226],[130,221.5],[127.5,219.25],[125,219.25]]];
+const blendPoint=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];
+function traceLeg(i,p){
+  const [a,b,c,d,e]=legGeometry[i],lineLen=Math.hypot(b[0]-a[0],b[1]-a[1]),dist=legLengths[i]*p;
+  if(p<=0)return {d:'',tip:a};
+  if(dist<=lineLen){const tip=blendPoint(a,b,dist/lineLen);return {d:`M${a.join(' ')} L${tip.join(' ')}`,tip};}
+  const t=clamp((dist-lineLen)/(legLengths[i]-lineLen));
+  const bc=blendPoint(b,c,t),cd=blendPoint(c,d,t),de=blendPoint(d,e,t),bcd=blendPoint(bc,cd,t),cde=blendPoint(cd,de,t),tip=blendPoint(bcd,cde,t);
+  return {d:`M${a.join(' ')} L${b.join(' ')} C${bc.join(' ')} ${bcd.join(' ')} ${tip.join(' ')}`,tip};
+}
+const noise=(u,t)=>.50*Math.sin(u*6.2+t*.32)+.24*Math.sin(u*13+1-t*.38)+.08*Math.sin(u*23+t*.52);
+const env=u=>Math.pow(clamp(Math.min(...V.map(v=>Math.abs(u-v)))/.19),1.7);
+const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let T=reduceMotion?END:0,last=performance.now(),paused=reduceMotion,loopTimer=0;
+function frame(now){
+  const dt=clamp((now-last)/1000,0,.05);last=now;if(!paused)T=Math.min(END,T+dt*1.25);
+  const reveal=ease(T/2.4);
+  const dIn=ease((T-4.2)/2.8), fix=ease((T-13.6)/3), c=ease((T-17.8)/2.4);
+  const straighten=ease((T-14.9)/1.25), greenify=ease((T-16.35)/1.0);
+  const move=ease((T-22.3)/2.15);
+  const scale=lerp(2.8,2.45,move),tx=lerp(160,450,move),cx=lerp(125,210.5,move),ty=200;
+  const mapX=x=>tx+scale*(x-cx),mapY=y=>ty+scale*(y-253.5);
+  const x0=60,x1=840,by=260;
+  const amp=48*dIn*(1-fix);
+  const rawY=u=>by-amp*1.25*((noise(u,T)+1)/2)*env(u);
+  const settledY=u=>lerp(rawY(u),by,straighten);
+  const yAt=u=>lerp(settledY(u),mapY(cubic(u,1)),c);
+  const xAt=u=>lerp(lerp(x0,x1,u),mapX(cubic(u,0)),c);
+  const pts=[];for(let i=0;i<=N;i++){const u=i/N;if(u>reveal)break;pts.push([xAt(u),yAt(u)])}if(reveal<1&&reveal*N%1>1e-6)pts.push([xAt(reveal),yAt(reveal)]);
+  let d='';if(pts.length){d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}}
+  // Finish with the exact original logo curve, not a second overlapping path.
+  if(c>=1){const q=wave.map(([x,y])=>`${mapX(x)} ${mapY(y)}`);d=`M${q[0]} C${q[1]} ${q[2]} ${q[3]}`;}
+  const L=$('line');L.setAttribute('d',d);
+  // Warm brown throughout the drift; only after it is flat, turn brand green.
+  const lineBrown=[149,101,75],lineGreen=[22,127,123]; // #95654B -> #167F7B
+  const healthColor=mixColor(lineBrown,lineGreen,greenify);
+  L.style.stroke=healthColor;
+  L.style.strokeWidth=lerp(lerp(5,7,dIn),9*scale,c);
+  const pf=1-smooth((T-17.35)/1.05);
+  const b=$('base');b.setAttribute('x1',xAt(0));b.setAttribute('x2',xAt(1));b.setAttribute('y1',by);b.setAttribute('y2',by);
+  b.style.opacity=reveal*pf*.8;
+  // Keep all three appointment markers visible above the line throughout the care story.
+  // Fade them only as the health line starts to become the brand wave.
+  const visitFade=1-smooth((T-17.8)/.65);
+  V.forEach((v,i)=>{
+    const pin=pins[i];
+    pin.setAttribute('transform',`translate(${xAt(v).toFixed(1)} ${yAt(v).toFixed(1)})`);
+    pin.style.opacity=smooth((reveal-v)*8)*visitFade;
+    pin.querySelector('circle').style.stroke=healthColor;
+  });
+  chips.forEach((g,i)=>{const e=ease((T-(5.2+i*.8))/.8)*(1-smooth((T-12.15)/1.0));g.setAttribute('transform',`translate(520 ${30+i*42+(1-e)*10})`);g.style.opacity=e});
+  const nobodyAlpha=ease((T-7.4)/.8)*(1-smooth((T-12.15)/1.0));
+  $('nobody').style.opacity=nobodyAlpha;
+  const ng=$('nobodyGuide'),nux=(295-60)/780,nuy=yAt(nux),nuby=335;
+  ng.setAttribute('x1',xAt(nux));ng.setAttribute('x2',xAt(nux));ng.setAttribute('y1',nuy+9);ng.setAttribute('y2',nuby-18);ng.style.opacity=nobodyAlpha;
+  dots.forEach((c2,i)=>{const u=(i+.5)/ND;c2.setAttribute('cx',xAt(u));c2.setAttribute('cy',yAt(u));c2.style.fill=healthColor;c2.style.opacity=smooth((T-(8.8+i*.1))/.65)*(1-smooth((T-17.4)/1.0))});
+  const nu=.3,nx=xAt(nu),ny=yAt(nu),na=smooth((T-12.6)/.65)*(1-smooth((T-16.5)/1.0));
+  const ph=(((T-12.6)%1.4)+1.4)%1.4/1.4;
+  const r=$('ring');r.setAttribute('cx',nx);r.setAttribute('cy',ny);r.setAttribute('r',11+ph*16);r.style.stroke=healthColor;r.style.opacity=na*(1-ph)*.9;
+  const m=$('mark');m.setAttribute('cx',nx);m.setAttribute('cy',ny);m.style.fill=healthColor;m.style.opacity=na;
+  const t1=$('t1');t1.setAttribute('x',nx);t1.setAttribute('y',by+78);const ta=smooth((T-13)/.75)*(1-smooth((T-15.2)/.9));t1.style.opacity=ta;
+  const noticedGuide=$('noticedGuide');noticedGuide.setAttribute('x1',nx);noticedGuide.setAttribute('x2',nx);noticedGuide.setAttribute('y1',ny+18);noticedGuide.setAttribute('y2',by+61);noticedGuide.style.opacity=ta;
+  $('t2').style.opacity=clamp((T-15)/.7)*(1-clamp((T-17.6)/.7));
+  // First move both people to their respective feet; then trace the two paths.
+  const settle=ease((T-17.6)/1.65), draw=ease((T-19.5)/2.6);
+  const iconFade=ease((T-21.85)/.35);
+  const wordProgress=ease((T-23.1)/1.18),subProgress=ease((T-23.4)/1.18);
+  $('finalLogo').setAttribute('transform',`translate(${tx} ${ty}) scale(${scale}) translate(${-cx} -253.5)`);
+  let doctorX=150,doctorY=135,navigatorX=285;
+  people.forEach((g,i)=>{
+    const sx=i?285:150,e=ease((T-(8.8+i*.4))/1.4),bx=lerp(sx-80,sx,e);
+    const path=legs[i],trace=traceLeg(i,draw),point={x:trace.tip[0],y:trace.tip[1]};
+    const size=T<19.5?lerp(1,.65,settle):lerp(.65,.075,draw);
+    const x=T<19.5?lerp(bx,mapX(i?161:89),settle):mapX(point.x);
+    const cy=T<19.5?lerp(85,mapY(290),settle):mapY(point.y);
+    // Existing icon's center is at local y=-50; center it exactly on the drawing tip.
+    const y=cy+50*size;
+    g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${size.toFixed(4)})`);
+    if(i===0){doctorX=x;doctorY=y}else{navigatorX=x}
+    g.style.opacity=e*(1-iconFade);
+    g.querySelector('.person-icon').style.opacity=1;
+    g.querySelector('.role-label').style.opacity=1-smooth((T-17.1)/.65);
+    path.setAttribute('d',trace.d);
+    path.style.opacity=draw>0?1:0;
+    path.setAttribute('visibility',draw>0?'visible':'hidden');
+  });
+  const planText=$('t2');planText.setAttribute('x',(doctorX+navigatorX)/2);planText.setAttribute('y',doctorY+60);planText.style.opacity=smooth((T-14.8)/.85)*(1-smooth((T-17.05)/.65));
+  $('logoWord').style.opacity=wordProgress;$('logoWord').setAttribute('transform',`translate(${(1-wordProgress)*6} 0)`);
+  $('logoSub').style.opacity=subProgress;$('logoSub').setAttribute('transform',`translate(0 ${(1-subProgress)*3})`);
+  renderCaptions(T);
+  document.body.style.setProperty('--story-offset',`${(6*(1-smooth((T-21.65)/2.8))).toFixed(3)}%`);
+  document.body.classList.toggle('final-state',subProgress>.995);
+  $('replay').classList.toggle('ready',T>=24.8);
+
+  if(!reduceMotion&&T>=END){
+    if(!paused){paused=true;}
+  }
+  requestAnimationFrame(frame);
+}
+$('skip').addEventListener('click',()=>{T=17.2;last=performance.now();paused=false;});
+$('replay').addEventListener('click',()=>{T=0;last=performance.now();paused=false;});
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+frame(performance.now());
+</script>
+</body>
+</html>
