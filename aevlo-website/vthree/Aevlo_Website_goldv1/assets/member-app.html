@@ -1,0 +1,739 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#edf5ff"><title>Aevlo Member App</title><style>
+*{box-sizing:border-box}body{margin:0;color:#182b43;background:#e7edf4;font:16px/1.45 system-ui,-apple-system,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0;transition:transform .25s,background .25s}button:active{transform:scale(.96)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #5179a7;outline-offset:3px}.shell{position:relative;isolation:isolate;max-width:520px;margin:auto;min-height:100dvh;background:#f9fbfc;box-shadow:0 0 100px #243e5a29}.depth{position:fixed;inset:0;margin:auto;width:min(100%,520px);height:100%;overflow:hidden;pointer-events:none;z-index:-1}.orb{position:absolute;border-radius:50%;border:1px solid #ffffffb0;box-shadow:inset 0 0 60px #ffffff48;transform:translate3d(var(--x,0px),var(--y,0px),0);transition:transform .35s ease-out}.orb:first-child{width:390px;height:390px;top:17%;left:35%;background:#fff8}.orb:nth-child(2){width:470px;height:470px;top:55%;right:20%;transform:translate3d(calc(var(--x,0px)*-.65),calc(var(--y,0px)*-.55),0)}header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px 0}.brand{display:flex;align-items:center;gap:9px;font-weight:640;letter-spacing:-.03em;font-size:22px}.mark,.avatar{display:grid;place-items:center;color:white;background:#37577d;border-radius:50%;width:36px;height:36px}.mark{font-size:21px}.avatar{width:44px;height:44px;font-size:13px;background:#dfe8f3;color:#284a70}main{padding:18px 22px 114px;min-height:70vh}.hero{text-align:center;padding:19px 0 18px}.hero p{margin:9px auto;color:#4b6078;max-width:31ch}.eyebrow{color:#45617e;font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(37px,10vw,57px);line-height:1.02;font-weight:430;letter-spacing:-.075em;margin-top:8px}h2{font-size:20px;letter-spacing:-.035em;font-weight:620}h3{font-size:16px;font-weight:630}.section{margin:19px 0 9px;display:flex;justify-content:space-between;align-items:center}.card{background:#fffffff0;border:1px solid white;border-radius:23px;padding:17px;box-shadow:0 12px 33px #344c6a14;animation:enter .54s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*48ms);transition:transform .32s,box-shadow .32s}.card+.card{margin-top:10px}@media(hover:hover){.card:has(button):hover,button.card:hover{transform:translateY(-4px);box-shadow:0 17px 38px #344c6a28}}button.card:active{transform:scale(.98)}.row{display:flex;gap:12px;align-items:center;justify-content:space-between}.muted{color:#4e627a;font-size:14px}.tag{display:inline-block;padding:5px 9px;border-radius:99px;background:#e8eff7;color:#355578;font-size:12px;font-weight:650}.primary,.soft,.textbtn{min-height:44px;padding:9px 16px;border-radius:99px}.primary{background:#36577e;color:#fff}.soft{background:#e8eff7}.textbtn{background:transparent;padding-inline:6px;font-weight:620;color:#284d76}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid .card{margin:0;text-align:left;min-width:0;padding:13px}.metric{display:block;font-size:32px;letter-spacing:-.055em;font-weight:500;margin-top:4px}.metric small{font-size:15px;color:#4e627a}.bars{height:38px;display:flex;align-items:end;gap:6px;margin:8px 0}.bars i{flex:1;border-radius:6px 6px 3px 3px;background:#c5d4e5;transform-origin:bottom;animation:grow .62s ease-out both}.bars i:last-child{background:#40648e}@keyframes grow{from{transform:scaleY(.08)}}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);padding:10px 15px calc(10px + env(safe-area-inset-bottom));background:#f5f8fccc;backdrop-filter:blur(20px);display:flex;justify-content:space-around;border-top:1px solid #fff;z-index:5}nav button{flex:1;background:transparent;border-radius:18px;padding:5px;font-size:12px;min-height:49px}nav b{display:block;font-size:18px;font-weight:500}nav [aria-current=page]{background:#dce7f4;color:#1b426d}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.list{display:grid;gap:10px;margin-top:12px}.list button{text-align:left}.back{margin-bottom:8px}.field{width:100%;border-radius:12px;border:1px solid #9aacc0;padding:10px;margin:8px 0;background:#fff;color:#182b43}.bubble{border-radius:16px;padding:12px;background:#e7eef6;margin-bottom:8px;overflow-wrap:anywhere}.mine{background:#36577e;color:white;margin-left:22px}.notice{min-height:23px;color:#244d70;font-size:14px;margin-top:10px}@keyframes enter{from{opacity:0;transform:translateY(13px) scale(.987)}}::view-transition-old(root){animation:.25s ease both slideout}::view-transition-new(root){animation:.38s cubic-bezier(.2,.8,.2,1) both slidein}@keyframes slideout{to{opacity:0;transform:translateX(calc(var(--dir,1)*-12px))}}@keyframes slidein{from{opacity:0;transform:translateX(calc(var(--dir,1)*20px))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.orb{transform:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+.pack{width:100%;text-align:left;color:white;background:#6687b0,#203c60;border:1px solid #6e89ad;position:relative;overflow:hidden}.pack .muted{color:#eef4fb}.pack .tag{background:#fff;color:#28496f}.pack strong{display:block;font-size:24px;letter-spacing:-.04em;font-weight:580}.pack .row{position:relative}.pack:before{content:'';position:absolute;width:200px;height:200px;right:-55px;top:-70px;border:1px solid #fff6;border-radius:50%;box-shadow:0 0 0 18px #fff1,0 0 0 38px #fff1}.reading{display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:12px}.reading .metric{font-size:24px;margin:0;white-space:nowrap}.history{list-style:none;margin:13px 0 0;padding:0}.history li,.details>div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #dce5ef;padding:10px 0}.details dd{margin:0;text-align:right;font-weight:600}.status{border-left:3px solid #6484ae;padding-left:10px}.chatSheet{position:fixed;z-index:12;inset:auto 0 0;margin:auto;width:min(100%,520px);height:94dvh;display:grid;grid-template-rows:auto 1fr auto;border:1px solid white;border-radius:28px 28px 0 0;overflow:hidden;background:#fbfdff;box-shadow:0 -20px 100px #172e5370;animation:sheet .38s cubic-bezier(.22,1,.36,1) both}.chatBackdrop{position:fixed;z-index:11;inset:0;background:#20355159}.chatHead{padding:15px 18px;border-bottom:1px solid #c6d5e5}.chatHead h1{font-size:22px;letter-spacing:-.035em;margin:0}.thread{overflow:auto;padding:14px 18px;min-height:0;overscroll-behavior:contain}.compose{padding:12px 15px calc(14px + env(safe-area-inset-bottom));background:#f8fbff;border-top:1px solid #c6d5e5}.compose textarea{margin:0;min-width:0;resize:vertical;max-height:12dvh}.compose form{margin:0}.prompts{display:flex;gap:6px;overflow:auto;padding:8px 0 1px;scrollbar-width:thin}.prompts button{white-space:nowrap;font-size:13px;min-height:37px;padding:7px 12px}.snippet{border:1px solid #afc3db;background:#eef5fd;color:#233e60;border-radius:13px;padding:8px 10px;margin-bottom:8px;font-size:13px}.snippet strong{display:block;font-size:14px}.snippet .row{align-items:flex-start}.snippet button{background:transparent;min-width:32px;min-height:32px}.mine .snippet{margin:0 0 7px}.chatOpen{overflow:hidden}.notice:empty{display:none}@keyframes sheet{from{transform:translateY(30px);opacity:0}}@media(max-height:600px){.chatSheet{height:100dvh;max-height:100dvh}.chatHead{padding:8px 15px}}
+
+.topActions{display:flex;align-items:center;gap:8px}.bell{position:relative;min-width:46px;height:44px;background:#e5eef8;border-radius:50%;display:grid;place-items:center}.bell svg{width:20px;height:20px}.badge{position:absolute;top:-3px;right:-4px;background:#36577e;color:white;border:2px solid #f5f9fd;border-radius:12px;min-width:19px;padding:0 3px;font-size:10px}.dayRail{display:grid;grid-auto-flow:column;grid-auto-columns:min(66%,225px);gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#88a2be transparent;padding:4px 2px 13px;scroll-padding:2px}.dayRail .card{margin:0;scroll-snap-align:start;min-width:0;display:flex;flex-direction:column;gap:7px}.dayRail .card:first-child{border-color:#6689b3;background:#f2f7fe}.dayRail button{margin-top:auto;align-self:flex-start}.dayRail .muted{font-size:13px}.chatSheet{top:calc(var(--chat-top,0px) + max(env(safe-area-inset-top),8px));bottom:auto;height:calc(var(--chat-height,100dvh) - max(env(safe-area-inset-top),8px));max-height:none;grid-template-rows:auto minmax(0,1fr) auto}.chatHead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.chatHead .closeChat{min-height:44px;white-space:nowrap;background:#36577e;color:white;padding:7px 13px}.chatHead .muted{font-size:13px}.compose{min-width:0}.prompts{max-width:100%}@media(max-height:500px){.compose{padding-block:5px}.chatHead{padding-block:4px}.snippet{padding-block:4px;margin-bottom:4px}}
+
+.brandMark{width:40px;height:40px;background:#152438;border-radius:13px;box-shadow:0 3px 10px #15243820}.brandMark svg{display:block;width:26px;height:26px}.motif{position:absolute;overflow:visible;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease-out;pointer-events:none}.motif .arch{stroke:#fff;stroke-width:9}.motif .wave{stroke:#8acac0;stroke-width:12}.motif:first-child{width:485px;top:9%;left:23%;opacity:.52;transform:translate3d(var(--x,0px),var(--y,0px),0) rotate(-12deg)}.motif:nth-child(2){width:525px;top:49%;right:18%;opacity:.35;transform:translate3d(calc(var(--x,0px)*-.6),calc(var(--y,0px)*-.55),0) rotate(14deg)}.pack:before{display:none}.pack:after{content:'';position:absolute;pointer-events:none;inset:0;background:#8acac02b}@media(prefers-reduced-motion:reduce){.motif:first-child{transform:rotate(-12deg)}.motif:nth-child(2){transform:rotate(14deg)}}
+
+.vitalRail{grid-auto-columns:min(72%,250px)}.vitalRail .reading{display:flex;align-items:flex-start;width:100%}.vitalRail .reading .metric{margin-top:3px}.dayRail,.vitalRail{overscroll-behavior-inline:contain}.vitalRail{mask-image:transparent}.leaving{pointer-events:none;animation:taskExit .28s ease-in both!important}@keyframes taskExit{to{opacity:0;transform:translateX(-20px) scale(.93)}}.breakCard{border-left:3px solid #65a99e}.breakCard .actions{gap:6px}.breakForm label{display:block;font-weight:600}.breakForm .field{min-width:0}.pack:after{inset:-50%;background:#a1e0d65c;animation:bannerLight 9s ease-in-out infinite alternate;transform:translate3d(var(--bx,0px),var(--by,0px),0)}.pack .row{z-index:1}.motif{transition:none;will-change:transform}.motif .wave{animation:waveGlow 7s ease-in-out infinite alternate}.motif:nth-child(2) .wave{animation-delay:-3s}@keyframes waveGlow{from{stroke-opacity:.45}to{stroke-opacity:1}}@keyframes bannerLight{from{opacity:.34;translate:-8% 3%}to{opacity:.92;translate:10% -6%}}@media(prefers-reduced-motion:reduce){.leaving{animation:none!important}.pack:after{transform:none}.dayRail,.vitalRail{scroll-behavior:auto}}
+
+.profileTabs{display:flex;gap:7px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin}.profileTabs button{flex:none}.activityDate{margin:17px 1px 7px}.activityRow{padding:9px 0;border-top:1px solid #dce5ef}.activityRow:first-child{border-top:0}.activityRow .tag{flex:none}
+
+/* Separate ambient movement from parallax so both can stay continuous. */
+.depth .motif{filter:drop-shadow(0 8px 24px #55799725)}
+.depth .motif:first-child{opacity:.7;left:17%;top:14%}
+.depth .motif:nth-child(2){opacity:.51;right:10%;top:48%}
+.depth .motif .arch{stroke:#e7f2ff;stroke-width:13}
+.depth .motif .wave{stroke:#77b9b1;stroke-width:16}
+.depth .motif path{transform-box:fill-box;transform-origin:center;animation:ambientDrift 18s ease-in-out infinite}
+.depth .motif .wave{animation-delay:-2s}
+.depth .motif:nth-child(2) path{animation-delay:-9s}
+.packArt{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none;color:#d5edea}
+.packArt svg{position:absolute;width:215px;height:195px;right:-24px;top:-34px;overflow:visible;transform:translate3d(var(--bx,0px),var(--by,0px),0)}
+.packArt svg+svg{width:250px;right:23px;top:20px;opacity:.26}
+.packArt g{transform-origin:50% 50%;animation:markFloat 12s ease-in-out infinite}
+.packArt svg+svg g{animation-delay:-6s}
+.packArt .arch{stroke:#e8f3ff;stroke-opacity:.36;stroke-width:2.5}
+.packArt .wave{stroke:#adc2da;stroke-width:4;stroke-opacity:.72}
+.packArt .echo{stroke:#bdece5;stroke-width:1;stroke-opacity:.36;stroke-dasharray:58 210;animation:waveTrace 12s ease-in-out infinite}
+.pack:after{background:#9cd3d94c;animation-duration:12s}
+@keyframes ambientDrift{0%,100%{transform:translate3d(-12px,8px,0) rotate(-4deg)}50%{transform:translate3d(18px,-22px,0) rotate(4deg)}}
+@keyframes markFloat{0%,100%{transform:translate3d(-7px,10px,0) rotate(-8deg)}50%{transform:translate3d(12px,-12px,0) rotate(5deg)}}
+@keyframes waveTrace{0%,100%{stroke-dashoffset:56;opacity:.35}50%{stroke-dashoffset:-40;opacity:1}}
+@media(prefers-reduced-motion:reduce){.packArt svg{transform:none}.packArt .echo{display:none}}
+
+body{background:#e4edf8;color:#172f50}.shell{background:#fbfdff}.avatar,.bell{background:#e1edfc;color:#234f7e}.primary,.chatHead .closeChat{background:#285488}.soft,.tag{background:#e4effe;color:#244c7b}nav [aria-current=page]{background:#dceaff;color:#1f4777}.dayRail .card:first-child{border-color:#83a7d7;background:#f3f8ff}
+.blueLight{position:absolute;inset:-15%;transform:translate3d(var(--x,0px),var(--y,0px),0);pointer-events:none}
+.blueLight:before{content:'';position:absolute;width:92%;height:56%;border-radius:50%;filter:blur(34px);animation:blueDrift 19s ease-in-out infinite;will-change:transform}
+.blueLight.one:before{top:14%;left:-33%;background:#9fc7fb9c}
+.blueLight.two:before{top:43%;right:-34%;background:#abc7f2be;animation-delay:-8s}
+.blueLight.three:before{bottom:-4%;left:10%;background:#eff8ffe0;animation-delay:-13s}
+.pack{background:#203e69;border-color:#6b93c3;color:white}.pack .muted{color:#f0f6ff}.pack:after{animation:blueDrift 13s ease-in-out infinite;background:#a9ceff70}.packArt .arch{stroke:#d0e7ff;stroke-opacity:.47}.packArt .wave,.packArt .echo{stroke:#c0dcff}.packArt .wave{stroke-opacity:.8}
+.chatSheet{background:#fbfdff}
+@keyframes blueDrift{0%,100%{transform:translate3d(-8%,4%,0) scale(.91)}50%{transform:translate3d(17%,-10%,0) scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.blueLight{transform:none}.blueLight:before{animation:none!important}}
+
+.orbitPanel{position:relative;overflow:hidden;border:1px solid #fff;border-radius:29px;background:#f7fbff;box-shadow:0 12px 31px #45698b20;padding:0 0 12px}.orbitStage{position:relative;height:202px;isolation:isolate}.orbitStage::before{content:'';position:absolute;width:192px;height:192px;left:50%;top:70px;translate:-50% 0;border-radius:50%;background:#f6fcff;opacity:.82;z-index:-1;animation:orbitGlow 7s ease-in-out infinite}.orbitArc{position:absolute;inset:30px 0 auto;width:100%;height:117px;pointer-events:none}.orbitArc path{fill:none;stroke:#ffffffdf;stroke-width:1.5}.orbitButton{position:absolute;left:var(--at);top:var(--top);translate:-50% 0;min-width:56px;background:transparent;padding:0;text-align:center;white-space:nowrap;font-weight:650;font-size:12px;color:#254775}.orbitButton span{display:grid;place-items:center;margin:3px auto 0;width:43px;height:43px;border-radius:50%;font-size:21px;background:#ffffffcf;border:1px solid white;box-shadow:0 5px 14px #5278a331;transition:background .24s,color .24s}.orbitButton[aria-pressed=true] span{background:#285488;color:white}.orbitDevice{position:absolute;left:50%;top:96px;translate:-50% 0;width:64px;height:89px;display:grid;place-items:center;pointer-events:none;animation:orbitFloat 5s ease-in-out infinite}.orbitDevice.watch:before{content:'';position:absolute;inset:0 15px;border-radius:16px;background:#2b4d73}.orbitDevice b{position:relative;display:grid;place-items:center;width:53px;height:55px;border-radius:18px;background:#3b648e;border:3px solid #8fb0ce;box-shadow:0 7px 18px #173c6355;color:#e7f4ff;font-size:25px}.orbitDevice.labIcon b{background:#f7fbff;color:#315d8b;border-color:#b8d1eb;border-radius:12px}.orbitScroller{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,370px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:12px;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#7ea2cb transparent;padding:2px 12px 8px}.orbitSlide{scroll-snap-align:start;min-width:0;padding:15px;border:1px solid white;border-radius:22px;background:#fafdfff0;box-shadow:0 6px 18px #3a628c20;opacity:.66;scale:.975;transition:opacity .32s,scale .32s}.orbitSlide.is-active{opacity:1;scale:1}.orbitSlide .metric{font-size:29px}.orbitSlide .actions{margin-top:9px}.orbitSlide h3{font-size:17px}@keyframes orbitGlow{50%{opacity:.53;scale:1.09}}@keyframes orbitFloat{50%{transform:translateY(-7px) rotate(-3deg)}}@media(prefers-reduced-motion:reduce){.orbitSlide,.orbitSlide.is-active{scale:1}}
+
+.chatHead .closeChat{border-radius:999px;padding-inline:17px}
+.orbitButton:active{transform:none}
+.orbitButton span svg{display:block;width:23px;height:23px}
+.orbitDevice b svg{display:block;width:26px;height:26px}
+.orbitScroller{grid-auto-columns:100%;padding-inline:9%;scroll-padding-inline:9%}
+.orbitSlide{scroll-snap-align:center}
+
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+.trendLine{display:block;width:100%;height:64px;margin:9px 0;overflow:visible}.grid .trendLine{height:48px}.trendLine .trace{stroke-dasharray:1;animation:drawTrend .75s ease-out both}@keyframes drawTrend{from{stroke-dashoffset:1}}
+.orbitDevice.labIcon{width:111px;height:92px;top:90px}.labArtwork{width:100%;height:100%;filter:drop-shadow(0 7px 10px #3f6d9633)}.orbitButton{font-size:11px}.orbitButton span svg{width:22px;height:22px}
+
+.trendLabels{display:flex;justify-content:space-between;gap:6px;color:#405a79;font-size:12px;line-height:1.25;text-align:left}.trendLabels span:last-child{text-align:right}.trendLabels strong{display:block;color:#234a77;font-size:13px;font-weight:650}.trendLabels.violet strong{color:#58439d}.trendLabels+*{margin-top:7px}.portrait{background-position:center;background-repeat:no-repeat;background-size:cover;border:1px solid #ffffffd9;flex:none;overflow:hidden}.portrait--patient{background-image:var(--patient-photo,none)}.portrait--doctor{background-image:var(--doctor-photo,none)}.portrait span{visibility:hidden}.chatIdentity{display:flex;align-items:center;gap:9px}.profilePortrait{width:78px;height:78px;margin:0 auto 10px}.profilePortrait+ .hero{padding-top:6px}
+:root{--portrait-sheet:url(demo-3c2ddbc34edd.webp)} .portrait--patient,.portrait--doctor{background-image:var(--portrait-sheet);background-size:200% auto}.portrait--patient{background-position:left center}.portrait--doctor{background-position:right center}
+.orbitScroller.is-sliding{scroll-snap-type:none;scroll-behavior:auto}.portraitLink{cursor:pointer}.physicianDialog{width:min(420px,calc(100% - 32px));max-height:85dvh;border:1px solid #fff;border-radius:26px;padding:22px;background:#f3f8ff;color:#182b43;box-shadow:0 18px 65px #173c6355}.physicianDialog::backdrop{background:#1d35556b}.physicianDialog .portrait{width:62px;height:62px}.homeMap{position:relative;overflow:hidden;margin:12px 0;border-radius:18px;background:#deebf9}.homeMap svg{display:block;width:100%;height:115px}.mapLabel{padding:6px 10px;background:#eef5ff;font-size:12px;color:#365577}.addressLine{overflow-wrap:anywhere}.mapLink{display:inline-flex;align-items:center;text-decoration:none}.addressForm label{display:block;font-weight:600}.addressForm label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;font-weight:400}
+
+:root{--ink:#10151a;--paper:#fff;--fog:#eef1f4;--blue-accent:#5a99e4;--dark:#13181e;--muted:#405166}
+body{background:#dde3ea;color:var(--ink);font-family:"Avenir Next",Avenir,system-ui,sans-serif}
+.shell{background:var(--paper);box-shadow:0 28px 90px #1e273128}.depth{display:none}
+.shell>header{padding:17px 22px 10px}.brand{font-size:23px;font-weight:720}.brandMark{background:#12171c;border-radius:50%;width:39px;height:39px}.topActions .avatar,.bell{background-color:var(--fog);color:var(--ink);border:0}.badge{background:var(--dark);border-color:white}
+main{padding:12px 20px 112px}.hero{text-align:left;padding:12px 5px 21px}.hero p{margin:8px 0 0;color:var(--muted)}.eyebrow{color:#3b4b5e;letter-spacing:.07em}h1{font-size:clamp(42px,11vw,62px);line-height:.98;letter-spacing:-.07em;font-weight:510}h2{font-weight:710}h3{font-weight:700}.muted{color:var(--muted)}
+.card{border:1px solid transparent;border-radius:31px;background:var(--fog);box-shadow:none;padding:17px}.card:has(button):hover,button.card:hover{box-shadow:0 9px 26px #1a212a15}.grid .card{padding:13px}.section{margin-top:24px}
+.primary,.chatHead .closeChat{background:var(--blue-accent);color:var(--ink);font-weight:760}.soft,.tag{background:#dde3ea;color:var(--ink)}.textbtn{color:#1b2f46}.primary:focus-visible,.soft:focus-visible,button:focus-visible{outline-color:#263f5c}.dayRail .card:first-child{background:#dce7f4;border-color:#b4c7dd}
+.pack.card{min-height:144px;background:var(--dark);border:0;color:white;padding:20px;box-shadow:none}.pack strong{font-size:26px}.pack .tag{background:var(--blue-accent);color:var(--ink)}.pack .muted{color:#cdd6e0}.packArt .arch{stroke:#ebf0f7;stroke-opacity:.35}.packArt .wave,.packArt .echo{stroke:var(--blue-accent)}.pack:after{background:#4f8ed742}
+nav{bottom:max(8px,env(safe-area-inset-bottom));width:min(calc(100% - 22px),498px);border:1px solid #fff;border-radius:32px;background:#ffffffed;gap:5px;padding:5px;box-shadow:0 7px 30px #1a212a1f}nav button{background:#eaeef2;border-radius:999px;min-height:57px;color:var(--ink);font-weight:650}nav [aria-current=page]{background:var(--blue-accent);color:var(--ink)}
+.orbitPanel{background:#e0ebf7;box-shadow:none;border-color:#d9dfe7}.orbitStage:before{background:#dbe9f9}.orbitArc path{stroke:#fff}.orbitButton{color:#222b36}.orbitButton[aria-pressed=true] span{background:var(--dark);color:var(--blue-accent);border-color:var(--dark)}.orbitSlide{background:#fff;border-color:white;box-shadow:none}.orbitDevice.watch:before{background:#1d252f}.orbitDevice b{background:#192028;color:var(--blue-accent);border-color:#485c73}.labArtwork{filter:grayscale(1) drop-shadow(0 7px 9px #28333f33)}
+.trendLabels strong{color:#23374f}.trendLabels.violet strong{color:#5c416f}.chatSheet,.physicianDialog{background:#f4f6f9;color:var(--ink)}.chatHead,.compose{border-color:#d7dee6}.compose{background:#fff}.compose textarea{border-color:#96a8bd}.bubble,.snippet{background:#e2e7ed;color:var(--ink);border-color:#cbd4de}.mine{background:var(--dark);color:white}.breakCard{border-color:#3b5c82}.homeMap{filter:saturate(.27)}.mapLabel{background:#e8ecf0;color:#2e3a49}
+body[data-page="package"] .hero,body[data-page="confirmHome"] .hero,body[data-page="visit"] .hero{background:var(--dark);color:white;border-radius:32px;padding:22px;margin-bottom:12px}body[data-page="package"] .hero .eyebrow,body[data-page="confirmHome"] .hero .eyebrow,body[data-page="visit"] .hero .eyebrow{color:var(--blue-accent)}
+@media(max-width:365px){main{padding-inline:13px}.orbitButton{min-width:43px;font-size:10px}.orbitButton span{width:38px;height:38px}.shell>header{padding-inline:15px}}
+
+.topActions{align-items:center;gap:8px}.topActions .avatar,.topActions .bell{box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;flex:0 0 44px}.topActions .portrait--patient{background-size:200% 100%;background-position:left center}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+nav button{display:grid;grid-template-rows:22px 15px;justify-items:center;align-content:center;gap:4px;padding:4px 1px;min-width:0;line-height:15px;white-space:nowrap}
+nav .navIcon{display:block;width:22px;height:22px}
+
+.weightPicker{position:relative;display:grid;grid-template-columns:1fr 18px 1fr 28px;align-items:center;max-width:320px;margin:12px auto}.weightPicker:before{content:'';position:absolute;inset:96px 0 auto;height:48px;background:#dde3ea;border-radius:15px;pointer-events:none}.weightWheel{height:240px;overflow:auto;scroll-snap-type:y mandatory;position:relative;padding-block:96px;mask-image:#000;overscroll-behavior:contain}.weightWheel button{display:block;background:transparent;width:100%;height:48px;scroll-snap-align:center;font-size:26px;font-variant-numeric:tabular-nums;color:#465a71}.weightWheel button[aria-current=true]{color:#13191f;font-weight:750}.weightPicker>span{position:relative;font-weight:700}.weightPicker .weightDecimal{font-size:27px;text-align:center}.weightPreview{display:block;text-align:center;font-size:17px;font-weight:650}.weightEntry [hidden]{display:none}
+
+.orbitArc{inset:45px 0 auto}.orbitButton{translate:-50% -50%;height:44px;display:grid;place-items:center}.orbitButton span{margin:0}.orbitButton .orbitValue{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50% 0;white-space:nowrap;font-size:11px}.orbitStage:has(.wristArt){height:235px}.wristArt{position:absolute;top:101px;left:50%;translate:-50% 0;width:min(73%,290px);height:126px;object-fit:contain;filter:drop-shadow(0 12px 10px #212a3544);pointer-events:none;animation:orbitFloat 6s ease-in-out infinite}
+.bannerShell{position:relative}.bannerShell .pack{padding-right:66px}.bannerToggle{position:absolute;right:12px;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;background:#e5eaf0;color:#151b22;font-size:23px}.bannerShell.is-compact .pack{min-height:75px;padding-block:11px}.bannerShell.is-compact .pack strong{font-size:19px}.bannerShell.is-compact .pack .packArt{display:none}.bannerShell.is-compact .pack .row{justify-content:flex-start;gap:10px}
+.weightEntry{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}.weightPicker{grid-template-columns:1fr 18px 1fr 38px;background:#f3f5f8;border-radius:26px;padding:0 12px}.weightPicker:before{inset:96px 7px auto;background:#dbe1e9}.weightWheel{perspective:460px;mask-image:#000}.weightWheel button{transform:rotateX(var(--wheel-angle,0deg)) scale(var(--wheel-scale,1));opacity:var(--wheel-opacity,1);font-size:27px;font-weight:500}.weightWheel button[aria-current=true]{font-size:30px;font-weight:700}.weightPreview{font-variant-numeric:tabular-nums}.weightEntry .actions{justify-content:space-between}.weightEntry .primary{min-width:135px}
+@media(prefers-reduced-motion:reduce){.weightWheel button{transform:none}}
+.orbitStage:has(.wristDevice)::before{display:none}
+.orbitStage .orbitDevice.wristDevice{position:absolute;display:block;left:50%;top:70px;translate:-50% 0;width:192px;height:192px;border-radius:50%;overflow:hidden;isolation:isolate;z-index:-1;animation:none;background:#dbe9f9}
+.wristDevice .wristArt{top:24px;width:132%;max-width:none;height:132px;filter:drop-shadow(0 9px 9px #212a3538)}
+
+.pack .bannerHeading{position:relative;display:grid;justify-items:start;gap:5px;z-index:1}.pack .bannerHeading .tag{align-self:start}.bannerShell.is-compact .pack strong{font-size:19px}.bannerShell .pack{padding-right:82px}.bannerToggle{height:59px;width:59px;display:grid;place-content:center;justify-items:center;gap:3px;background:#89b7ec;color:#1b232d;font-size:10px;font-weight:750;line-height:1;border-radius:22px}.bannerToggle svg{width:21px;height:21px}.bannerToggle:active svg{transform:translateY(2px)}.wristDevice .wristArt{left:calc(50% + 34px);top:10px;width:168%;height:171px}
+
+.pack.card{min-height:108px;padding-block:14px}.bannerShell.is-compact .pack{min-height:72px}.bannerTitle{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.pack .bannerTitle strong{font-size:clamp(16px,5vw,23px);line-height:1.12}.pack .bannerTitle .tag{align-self:center;padding:4px 7px}.pack .packDetails{margin-top:7px!important}
+.orbitScroller{grid-auto-columns:100%;padding-inline:max(15%,calc((100% - 315px)/2));scroll-padding-inline:max(15%,calc((100% - 315px)/2))}
+.orbitDevice.labIcon{width:123px;height:100px;top:83px;animation:none}.labArtwork{filter:drop-shadow(0 7px 8px #3b4c5f36);overflow:visible}.labObjects{transform-origin:50% 58%;animation:labFloat 5.2s ease-in-out infinite}.labBubbles circle{animation:labBubble 2.9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.labBubbles circle:nth-child(2){animation-delay:-.9s}.labBubbles circle:nth-child(3){animation-delay:-1.8s}
+@keyframes labFloat{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}@keyframes labBubble{0%,100%{transform:translateY(2px);opacity:.48}55%{transform:translateY(-4px);opacity:.98}}
+@media(prefers-reduced-motion:reduce){.labObjects,.labBubbles circle{animation:none!important}}
+
+.backControl{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:8px 14px;border-radius:999px;background:#e2e7ed;color:#181e26;font-size:14px;font-weight:720;line-height:1.15}.backControl svg{width:17px;height:17px;flex:none}.back{margin-bottom:9px}.chatHead .backControl{background:#e2e7ed;color:#181e26}.packageCategory{color:#d9e1eb;font-size:13px;line-height:1.25}
+.metricTrio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0}.metricTrio>div{display:grid;align-content:center;padding:6px 4px;border-radius:12px;text-align:center}.metricTrio strong{font-size:clamp(13px,4vw,21px);line-height:1.15;overflow-wrap:anywhere}.metricTrio small,.trendGuide{font-size:11px;color:#39495c}.metricTrio .current{background:#a7c4e7;color:#142131}.trendGuide{display:block;margin-top:5px}.taskControls{display:flex;align-items:flex-start;gap:6px;margin-top:auto}.taskMenu{position:relative}.taskMenu summary{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;border-radius:50%;background:#dde3ea;font-weight:800;list-style:none}.taskMenu summary::-webkit-details-marker{display:none}.taskMenu button{margin-top:6px;padding-inline:8px;white-space:nowrap;font-size:12px}.taskMenu summary:focus-visible{outline:2px solid #263f5c}.reportHead{display:flex;align-items:center;gap:9px;margin-bottom:7px}.reportIcon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:13px;background:#d2dde9;color:#293442}.reportIcon svg{width:22px;height:22px}.reportStatus{display:inline-flex;margin:0 5px 5px 0;padding:4px 8px;border-radius:999px;background:#e3e8ee;color:#2a3543;font-size:11px;font-weight:700}.reportStatus.review{background:#fff0cf;color:#714915}.taskMenuTrigger{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:#dde3ea;font-weight:800}.taskSheet{position:fixed;inset:auto 0 0;width:min(100%,520px);max-width:100%;margin:0 auto;padding:22px 22px max(22px,env(safe-area-inset-bottom));border:0;border-radius:26px 26px 0 0;background:#f4f6f9;color:#10151a}.taskSheet::backdrop{background:#161b2277}.taskSheet h2{margin:0 0 12px}.taskSheet button{display:block;width:100%;min-height:44px;margin-top:7px;text-align:center;color:inherit} .trendLine{width:100%;height:104px;overflow:hidden;margin:8px 0 3px}.grid .trendLine{height:72px}.chartKey{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 7px;font-size:11px;color:#39495c}.chartKey span{display:inline-flex;align-items:center;gap:5px}.chartKey i{width:12px;border-top:2px solid #294362}.chartKey span+span i{border-top:2px dotted #364557}.visitTile{border:1px solid #c3d0df;background:#ecf1f6}.visitTile .row{align-items:center}.visitTile h3,.visitTile p{margin:3px 0}.chatCallBar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 14px 8px;border-bottom:1px solid #d6dde6}.chatCallBar button{min-height:44px;white-space:nowrap}.chatSheet:has(.chatCallBar){grid-template-rows:auto auto minmax(0,1fr) auto}.callEntry{align-self:center;width:fit-content;max-width:100%;background:#e2e9f1;border-radius:15px;margin:8px auto;padding:9px 14px;font-size:13px;color:#2c3847;text-align:center}.callEntry strong,.callEntry time{display:block}.callEntry time{margin-top:3px}.blueLight{position:absolute;inset:-15%;transform:translate3d(var(--x,0px),var(--y,0px),0);pointer-events:none}
+.blueLight:before{content:'';position:absolute;width:92%;height:56%;border-radius:50%;filter:blur(34px);animation:blueDrift 19s ease-in-out infinite;will-change:transform}
+.blueLight.one:before{top:14%;left:-33%;background:#9fc7fb9c}
+.blueLight.two:before{top:43%;right:-34%;background:#abc7f2be;animation-delay:-8s}
+.blueLight.three:before{bottom:-4%;left:10%;background:#eff8ffe0;animation-delay:-13s}
+
+:root{--ink:#173354;--paper:#f8fbff;--fog:#edf5ff;--blue-accent:#c9e1ff;--dark:#234d80;--muted:#435b76}
+body{background:#f5faff;color:var(--ink)}
+.shell{background:#fcfdff;box-shadow:0 24px 75px #234d801f}
+.depth{display:block}
+.card{background:#fff;border-color:#fff;box-shadow:0 6px 20px #385e8a0e}
+.pack.card{background:#204674;box-shadow:0 10px 25px #385e8a25}
+.pack .muted,.packageCategory{color:#e6f1ff}
+.pack .tag,.bannerToggle{background:#d8eaff;color:#173b64}
+.primary,.chatHead .closeChat{background:#2f639a;color:#fff}
+.soft,.tag,.backControl,.chatHead .backControl{background:#eff7ff;color:#264e7c}
+nav{background:#f8fbfff0;border-color:#fff;box-shadow:0 8px 30px #234d8026}nav button{background:#eaf3ff}nav [aria-current=page]{background:#cfe5ff;color:#173b64}
+.dayRail .card:first-child,.visitTile{border-color:#b8d3f1;background:#f8fbff}
+.orbitPanel{background:#f9fcff;border-color:#eff7ff}.orbitSlide{background:#fff}
+.orbitStage .orbitDevice.wristDevice,.orbitStage:before{background:#f3faff}
+.orbitButton[aria-pressed=true] span{background:#28578b;color:#fff;border-color:#28578b}
+.metricTrio .current,.reportIcon{background:#e3f0ff;color:#234c7b;border-color:#bdd5f3}
+.reportStatus.review{background:#fff0cf;color:#714915}
+.chatSheet,.physicianDialog,.taskSheet{background:#fbfdff}
+.bubble,.snippet,.callEntry{background:#eaf3ff;color:#244566;border-color:#cedff4}.mine{background:#285488;color:#fff}
+.compose{background:#f8fbff}.weightPicker{background:#f4f8ff}.weightPicker:before{background:#dcecff}
+body[data-page="package"] .hero,body[data-page="confirmHome"] .hero,body[data-page="visit"] .hero{background:#224d80}
+@media(prefers-reduced-motion:reduce){.blueLight{transform:none}.blueLight:before{animation:none!important}}
+</style></head><body><div class="shell"><div class="depth" aria-hidden="true"><i class="blueLight one"></i><i class="blueLight two"></i><i class="blueLight three"></i></div><header><div class="brand"><span class="mark brandMark"><svg viewBox="43 31 196 199" aria-hidden="true"><defs><filter id="removeNavy" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 0 0 -.43"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs><image width="774" height="270" href="demo-eb454fb18536.png" filter="url(#removeNavy)"/></svg></span>Aevlo</div><div class="topActions"><button class="bell" data-go="notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span class="badge" hidden></span></button><button class="avatar portrait portrait--patient" data-go="profile" aria-label="My profile"><span aria-hidden="true">KR</span></button></div></header><main id="screen"></main><nav aria-label="Member app" id="nav"></nav><dialog class="physicianDialog" id="physician-dialog" aria-labelledby="physician-name"></dialog><dialog class="taskSheet" id="task-sheet" aria-labelledby="task-sheet-title"></dialog></div><script>
+const pages=[
+ ['home','Today','<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/>'],
+ ['goals','Goals','<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'],
+ ['plan','Plan','<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4"/>'],
+ ['doctor','My doctor','<path d="M6 4H4v5a5 5 0 0 0 10 0V4h-2M9 14v2a4 4 0 0 0 8 0v-2"/><circle cx="17" cy="12" r="2"/>']
+];
+const screen=document.querySelector('#screen'),nav=document.querySelector('#nav');
+const routes=['home','goals','plan','doctor','profile','weight','lab','log','chat','book','visit','package','vitals','reading','device','notifications','break','history','doctorProfile','schedule','extraLab','labReports','homeAddress','confirmHome'];
+const read=()=>{try{return JSON.parse(localStorage.avelonPatientDemo||'{}')||{}}catch{return {}}};
+const state=read();state.weights??=[];state.messages??=[];state.bookings??=[];state.updateRead??=false;state.dayDone??={};state.notificationRead??=[];state.breakRecords??=[];state.activityTimes??={};state.activityOutcomes??={};
+const save=()=>{try{localStorage.avelonPatientDemo=JSON.stringify(state)}catch{}};
+let page='home', notice='', kind='Video', selectedVisit=0, moving=false, selectedReading='pulse', chatFrom='doctor', attachment=null, inboxFrom='home', breakFrom='home', profileSection='General';
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date());
+const latest=()=>state.weights.at(-1)||{value:72.4,date:'18 Nov 2026'};
+const btn=(label,target,style='primary')=>'<button class="'+style+'" data-go="'+target+'">'+label+'</button>';
+const hero=(label,title,sub='')=>'<div class="hero"><div class="eyebrow">'+label+'</div><h1 tabindex="-1">'+title+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>';
+const sec=(title,action='')=>'<div class="section"><h2>'+title+'</h2>'+action+'</div>';
+const card=(body,i=0)=>'<article class="card" style="--i:'+i+'">'+body+'</article>';
+const demoTargets={weight:70,hba1c:6.5};
+let trendId=0;
+function metricTrio(baseline,current,goal){
+ return '<div class="metricTrio"><div><strong>'+escapeHtml(baseline)+'</strong><small>Baseline</small></div><div class="current"><strong>'+escapeHtml(current)+'</strong><small>Current</small></div><div><strong>'+escapeHtml(goal)+'</strong><small>Goal</small></div></div>';
+}
+function trend(values,domain,tone='blue'){
+ const id='trend-'+ ++trendId;
+ const palette=tone==='violet'?['#ad8cc2','#67468c']:['#6084ae','#294362'];
+ const target=tone==='violet'?demoTargets.hba1c:demoTargets.weight;
+ const min=Math.min(domain[0],target,...values),max=Math.max(domain[1],target,...values);
+ const targetY=53-44*(target-min)/(max-min);
+ const points=values.map((v,i)=>[6+164*i/Math.max(1,values.length-1),53-44*(v-min)/(max-min)]);
+ const line=points.reduce((path,[x,y],i)=>{
+  if(!i)return 'M'+x+' '+y;
+  const [px,py]=points[i-1],mid=(x+px)/2;
+  return path+' C'+mid+' '+py+' '+mid+' '+y+' '+x+' '+y;
+ },'');
+ const first=points[0],last=points.at(-1);
+ const gridLines=[9,31,53].map(y=>'<line x1="6" x2="234" y1="'+y+'" y2="'+y+'" stroke="#d3dae3" stroke-width="1" vector-effect="non-scaling-stroke"/>').join('');
+ const isLab=tone==='violet',unit=isLab?'%':' kg';
+ const format=value=>value.toFixed(1)+unit;
+ const targetLine='<line x1="6" x2="234" y1="'+targetY+'" y2="'+targetY+'" stroke="#44576d" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>';
+ const labels=metricTrio(format(isLab?7.4:74),format(values.at(-1)),format(target));
+ const guide='<path d="M'+last[0]+' '+last[1]+' L232 '+targetY+'" stroke="#364557" fill="none" stroke-width="1.6" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/><circle cx="232" cy="'+targetY+'" r="3" fill="#364557"/>';
+ return '<svg class="trendLine" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+id+'-stroke"><stop stop-color="'+palette[0]+'"/><stop offset="1" stop-color="'+palette[1]+'"/></linearGradient><linearGradient id="'+id+'-fill" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="'+palette[0]+'" stop-opacity=".3"/><stop offset="1" stop-color="'+palette[0]+'" stop-opacity="0"/></linearGradient></defs>'+gridLines+'<path d="'+line+' V63 H'+first[0]+' Z" fill="url(#'+id+'-fill)"/>'+targetLine+guide+'<path class="trace" d="'+line+'" fill="none" stroke="url(#'+id+'-stroke)" stroke-width="2.8" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="3.4" fill="'+palette[1]+'"/></svg>'+'<div class="chartKey"><span><i></i>Recorded</span><span><i></i>Path to goal</span></div>'+labels;
+}
+const weights=()=>[74,73.7,73.2,72.9,72.4,...state.weights.map(x=>x.value)];
+const summary=(lab=false)=>'<button class="card" data-go="'+(lab?'lab':'weight')+'" aria-label="'+(lab?'Open HbA1c trend':'Open weight trend')+'"><h3>'+(lab?'HbA1c':'Weight')+'</h3>'+trend(lab?[7.4,7.1,6.8]:weights().slice(-6),lab?[6,8]:[68,77],lab?'violet':'blue')+'</button>';
+const next=()=>card('<div class="row"><div><h3>'+(state.weights.length?'Weight entry saved':'Log your weight')+'</h3><p class="muted">'+(state.weights.length?latest().date:'Due today · Weight management')+'</p></div>'+btn(state.weights.length?'View':'Log weight',state.weights.length?'weight':'log')+'</div>');
+const clinician={name:'Dr. Ananya Rao',specialty:'Internal medicine',focus:'Preventive care and ongoing health monitoring',clinic:'Aevlo Health · Hyderabad'};
+const doctorPhoto=()=>'<button type="button" class="avatar portrait portrait--doctor portraitLink" data-doctor-details aria-label="View Dr. Ananya Rao’s profile"><span aria-hidden="true">AR</span></button>';
+function showDoctor(){
+ const dialog=document.querySelector('#physician-dialog');
+ dialog.innerHTML='<div class="row"><span class="avatar portrait portrait--doctor" aria-hidden="true"><span>AR</span></span><button type="button" class="soft" data-doctor-close>Close ×</button></div><h2 id="physician-name">'+clinician.name+'</h2><p>'+clinician.specialty+'</p><p class="muted">'+clinician.clinic+'</p><p style="margin-top:12px">'+clinician.focus+'</p><p class="muted">Demo doctor profile</p>';
+ dialog.showModal();
+}
+const doctor=(showCall=false)=>card('<div class="row"><div><h3>Dr. Ananya Rao</h3><p class="muted">Your care doctor</p></div>'+doctorPhoto()+'</div><div class="actions">'+btn('Message','chat','soft')+(showCall?btn('Call','chat','soft'):'')+btn('Book a visit','book')+'</div>');
+const visits=()=>state.bookings.map((b,i)=>({b,i,time:bookingTime(b.slot)})).filter(visit=>visit.time>=Date.now()).sort((a,b)=>a.time-b.time).map(({b,i})=>card('<div class="row"><div><h3>'+escapeHtml(b.kind)+' consultation</h3><p class="muted">'+escapeHtml(b.slot)+' IST · '+clinician.name+'</p></div><button class="soft" data-visit="'+i+'">Details</button></div>')).join('')||upcomingVisit();
+function bookingTime(slot){
+ const match=/^(\d+) Nov · (\d+):(\d+) (AM|PM)$/.exec(slot);
+ if(!match)return NaN;
+ const [,day,hour,minute,period]=match;
+ return Date.UTC(2026,10,Number(day),Number(hour)%12+(period==='PM'?12:0),Number(minute))-330*60000;
+}
+const sampleVisits={
+ next:{kind:'Video',slot:'24 Nov · 10:30 AM',sample:true,topic:'Care plan follow-up'},
+ review:{kind:'Clinic',slot:'20 Nov · 11:00 AM',sample:true,completed:true,topic:'Review of goals and readings'},
+ intake:{kind:'Video',slot:'18 Nov · 4:00 PM',sample:true,completed:true,topic:'Initial care plan consultation'}
+};
+function upcomingVisit(){
+ const next=state.bookings.map((booking,index)=>({booking,index,time:bookingTime(booking.slot)}))
+  .filter(visit=>visit.time>=Date.now()).sort((a,b)=>a.time-b.time)[0];
+ const booking=next?.booking||sampleVisits.next;
+ return '<article class="card visitTile"><div class="row"><div><span class="tag">Upcoming doctor visit</span>'
+  +(booking.sample?' <span class="tag">Sample</span>':'')
+  +'<h3>'+escapeHtml(booking.kind)+' consultation</h3><p class="muted">'+escapeHtml(booking.slot)+' IST · '+clinician.name+'</p>'
+  +(booking.topic?'<p class="muted">'+booking.topic+'</p>':'')
+  +'</div></div><div class="actions"><button class="soft" data-visit="'+(next?.index??'next')+'">View visit</button></div></article>';
+}
+function visitHistory(){
+ const actual=state.bookings.flatMap((booking,index)=>bookingTime(booking.slot)<Date.now()
+  ?[{booking,index,time:bookingTime(booking.slot)}]:[]);
+ const samples=['review','intake'].map(index=>({booking:sampleVisits[index],index,time:bookingTime(sampleVisits[index].slot)}));
+ return [...actual,...samples].sort((a,b)=>b.time-a.time).map(({booking,index})=>card(
+  '<div class="row"><div><span class="tag">'+(booking.completed?'Completed':'Past booking')+'</span>'
+  +(booking.sample?' <span class="tag">Sample</span>':'')
+  +'<h3>'+escapeHtml(booking.topic||booking.kind+' consultation')+'</h3><p class="muted">'+escapeHtml(booking.slot)+' IST · '+clinician.name+'</p></div>'
+  +'<button class="soft" data-visit="'+index+'">Details</button></div>'
+ )).join('');
+}
+const backIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
+const back=(target,style='back')=>'<button type="button" class="backControl '+style+'" data-back="'+target+'">'+backIcon+'<span>Back</span></button>';
+const previousPages=[];
+function goBack(fallback){
+ if(moving)return;
+ move(previousPages.at(-1)||fallback,true,true);
+}
+const slotsByKind={Video:['23 Nov · 10:00 AM','24 Nov · 4:30 PM'],Phone:['23 Nov · 11:30 AM','25 Nov · 9:00 AM'],Clinic:['24 Nov · 11:00 AM'],Home:['25 Nov · 2:00 PM']};
+
+const metrics={
+ pulse:{label:'Resting heart rate',value:'68 bpm',source:'Wearable · sample reading',date:'21 Nov 2026 · 7:35 AM IST',history:[['19 Nov','71 bpm'],['20 Nov','70 bpm'],['21 Nov','68 bpm']]},
+ oxygen:{label:'Blood oxygen',value:'98%',source:'Wearable · sample reading',date:'21 Nov 2026 · 7:35 AM IST',history:[['19 Nov','97%'],['20 Nov','98%'],['21 Nov','98%']]},
+ pressure:{label:'Blood pressure',value:'124/78 mmHg',source:'Clinic measurement',date:'18 Nov 2026 · 10:00 AM IST',history:[['14 Nov','126/80 mmHg'],['18 Nov','124/78 mmHg']]},
+ steps:{label:'Daily steps',value:'6,420 steps',source:'Wearable · sample reading',date:'20 Nov 2026 · Daily total',history:[['18 Nov','5,840 steps'],['19 Nov','6,130 steps'],['20 Nov','6,420 steps']]}
+};
+function contextFor(id){
+ if(id==='weight'){const w=latest();return {label:'Weight',value:w.value.toFixed(1)+' kg',date:w.date,source:state.weights.length?'Patient-entered':'Clinic measurement'};}
+ if(id==='lab')return {label:'HbA1c',value:'6.8%',date:'4 Nov 2026',source:'Lab · released result'};
+ return id==='reading'?{...metrics[selectedReading],history:undefined}:null;
+}
+const snippet=(r,removable=false)=>'<div class="snippet"><div class="row"><div><strong>'+escapeHtml(r.label)+' · '+escapeHtml(r.value)+'</strong><span>'+escapeHtml(r.date)+' · '+escapeHtml(r.source)+'</span></div>'+(removable?'<button type="button" data-remove aria-label="Remove reading attachment">×</button>':'')+'</div></div>';
+const readingButton=key=>{const r=metrics[key];return '<button class="card reading" data-reading="'+key+'"><span><strong>'+r.label+'</strong><br><span class="muted">'+r.source+'</span></span><span class="metric">'+r.value+'</span></button>';};
+const bannerMark='<svg viewBox="0 0 260 250" fill="none" stroke-linecap="round" stroke-linejoin="round"><g><path class="arch" d="M34 219 115 38Q130 10 145 38L226 219"/><path class="wave" d="M76 151C100 122 118 132 137 145S168 160 189 139"/><path class="echo" d="M26 176C84 100 109 130 137 145S178 166 229 112"/></g></svg>';
+const bannerArt='<span class="packArt" aria-hidden="true">'+bannerMark+bannerMark+'</span>';
+const bannerHeading=compact=>'<span class="bannerHeading"><span class="bannerTitle"><strong>14-day care plan</strong><span class="tag">Active</span></span><span class="packageCategory">HbA1c monitoring</span>'+(compact?'':'<span class="muted">18 Nov – 1 Dec 2026</span>')+'</span>';
+const packageCard=(interactive=true)=>(interactive?'<button class="card pack" data-go="package">':'<article class="card pack">')+bannerArt+bannerHeading(false)+(interactive?'<span class="row packDetails">View package details</span></button>':'</article>');
+function packageBanner(interactive=true){
+ if(!interactive)return packageCard(false);
+ const compact=Boolean(state.bannerMinimized);
+ const body=compact?'<button type="button" class="card pack" data-go="package">'+bannerHeading(true)+'</button>':packageCard();
+ const fold='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="4"/><path d="'+(compact?'m9 11 3 3 3-3':'m9 14 3-3 3 3')+'"/><path d="M18 2v4m-2-2h4"/></svg>';
+ return '<div class="bannerShell'+(compact?' is-compact':'')+'">'+body+'<button type="button" class="bannerToggle" data-banner-toggle aria-label="'+(compact?'Expand':'Minimize')+' care-plan banner" aria-expanded="'+!compact+'">'+fold+'<span>'+(compact?'Unfold':'Tuck in')+'</span></button></div>';
+}
+let callStartedAt=null;
+function callEntry(call){
+ const time=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(call.startedAt));
+ const minutes=Math.floor(call.seconds/60),seconds=String(call.seconds%60).padStart(2,'0');
+ return '<div class="callEntry"><strong>Outgoing demo call</strong><time datetime="'+new Date(call.startedAt).toISOString()+'">'+escapeHtml(time)+' IST · '+minutes+':'+seconds+'</time></div>';
+}
+function finishCall(){
+ if(callStartedAt===null)return null;
+ const call={startedAt:callStartedAt,seconds:Math.max(0,Math.floor((Date.now()-callStartedAt)/1000))};
+ callStartedAt=null;
+ state.messages.push({call});save();
+ return call;
+}
+function chat(){
+ const prompts=attachment?['Can we review this '+attachment.label+' reading?','How has this changed since my previous reading?','When should we review this again?']:['Can we review my care plan?','Can we arrange a follow-up?'];
+ return '<div class="chatBackdrop" aria-hidden="true"></div><section class="chatSheet" role="dialog" aria-modal="true" aria-labelledby="chatTitle"><header class="chatHead"><div class="chatIdentity">'+doctorPhoto()+'<div><h1 id="chatTitle" tabindex="-1">Dr. Ananya Rao</h1><p class="muted">Messages · Demo conversation</p></div></div>'+back(chatFrom,'chatBack')+'</header><div class="chatCallBar"><span class="muted" data-call-status role="status">'+(callStartedAt===null?'Demo call':'Demo call in progress')+'</span><button type="button" class="primary" data-chat-call>'+(callStartedAt===null?'Call':'End call')+'</button></div><div class="thread" role="log" aria-label="Conversation"><div class="bubble">Hi Kavitha, you can use this conversation to ask about your care plan.</div>'+state.messages.map(item=>{const m=typeof item==='string'?{text:item}:item;if(m.call)return callEntry(m.call);return '<div class="bubble mine">'+(m.reading?snippet(m.reading):'')+escapeHtml(m.text)+'</div>';}).join('')+'</div><div class="compose"><form id="chatForm">'+(attachment?snippet(attachment,true):'')+'<div class="row"><textarea class="field" id="message" name="message" rows="2" maxlength="1000" placeholder="Write to your doctor…" aria-label="Your message" required></textarea><button class="primary">Send</button></div><div class="prompts" aria-label="Suggested messages">'+prompts.map(text=>'<button class="soft" type="button" data-prompt="'+escapeHtml(text)+'">'+escapeHtml(text)+'</button>').join('')+'</div><p class="notice" role="status">'+escapeHtml(notice)+'</p></form></div></section>';
+}
+
+const dayPlan=[
+ ['medicine','Medicine','8:00 AM','Check your prescribed schedule.'],
+ ['meal','Breakfast','8:30 AM','Follow the meal plan you agreed on.'],
+ ['hydration','Water break','9:30 AM','Log your water break.'],
+ ['walk','Walk','10:00 AM','Take the walk scheduled in your plan.'],
+ ['lunch','Lunch','1:00 PM','Check your lunch plan.'],
+ ['rest','Rest','2:00 PM','Take your scheduled rest break.'],
+ ['stretch','Gentle stretch','4:00 PM','Check the movement activity in your plan.'],
+ ['dinner','Dinner','7:00 PM','Review your evening meal plan.'],
+ ['checkin','Evening check-in','8:30 PM','Take a moment to reflect on how today went.']
+];
+let sheetTask=null;
+function taskControls(id,label){
+ return '<div class="taskControls"><button class="soft" type="button" data-task="'+id+'" aria-label="Mark done: '+label+'">Mark done</button><button class="taskMenuTrigger" type="button" data-task-menu="'+id+'" aria-label="More options for '+label+'" aria-haspopup="dialog">•••</button></div>';
+}
+function showTaskSheet(trigger){
+ const task=dayPlan.find(([id])=>id===trigger.dataset.taskMenu);
+ if(!task)return;
+ sheetTask=trigger.parentElement.querySelector('[data-task]');
+ const medicine=task[0]==='medicine';
+ const dialog=document.querySelector('#task-sheet');
+ dialog.innerHTML='<h2 id="task-sheet-title">'+task[1]+'</h2><button type="button" class="primary" data-sheet-outcome="done">Mark done</button><button type="button" class="soft" data-sheet-outcome="'+(medicine?'not-taken':'skipped')+'">'+(medicine?'Not taken':'Skip activity')+'</button><button type="button" class="textbtn" data-sheet-close>Cancel</button>';
+ dialog.showModal();
+}
+function daily(){
+ const done=state.dayDone[today()]||[];
+ const pending=dayPlan.filter(([id])=>!done.includes(id));
+ return sec('Today’s schedule',btn('View all','schedule','textbtn'))+'<p class="muted" data-task-count role="status">'+done.length+' of '+dayPlan.length+' logged</p>'+(pending.length?'<div class="dayRail" tabindex="0" role="region" aria-label="Today’s activities. Scroll sideways.">'+pending.map(([id,label,time,note],index)=>card('<div><span class="tag" data-task-label>'+(!index?'Up next':'Today')+'</span><h3>'+label+'</h3><strong>'+time+' IST</strong><p class="muted">'+note+'</p></div>'+taskControls(id,label))).join('')+'</div>':card('<p role="status">All scheduled activities are logged.</p>'));
+}
+const vitalRail=()=>'<div class="dayRail vitalRail" role="region" tabindex="0" aria-label="Vitals. Scroll sideways.">'+Object.keys(metrics).map(readingButton).join('')+'</div>';
+const dayKey=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const prettyDay=value=>new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+const currentBreak=()=>state.breakRecords.findLast(b=>!b.closed&&b.end>=dayKey());
+const dateRange=b=>prettyDay(b.start)+' – '+prettyDay(b.end);
+const onBreak=()=>{const b=currentBreak();return Boolean(b&&b.start<=dayKey());};
+const breakStatus=b=>b.start>dayKey()?'Break scheduled':'On a care break';
+function breakCard(){
+ const b=currentBreak();
+ return b?card('<div class="breakCard"><h3>'+breakStatus(b)+'</h3><p class="muted">'+dateRange(b)+'</p><div class="actions">'+btn('Manage care break','break','soft')+'</div></div>'):'';
+}
+function breakScreen(){
+ const b=currentBreak(), last=state.breakRecords.at(-1);
+ const intro='Share your dates with Dr. Ananya Rao. Routine check-in reminders are paused during your break and resume after the end date. Your care plan, appointments and doctor contact stay available.';
+ const dates=b?'<h3>'+breakStatus(b)+'</h3><p>'+dateRange(b)+'</p><p class="muted">Shared with Dr. Ananya Rao in this demo.</p><div class="actions"><button class="primary" data-end-break>'+ (b.start>dayKey()?'Cancel scheduled break':'Resume check-ins now')+'</button></div>':'<form id="breakForm" class="breakForm"><label for="break-start">Start date</label><input class="field" id="break-start" name="start" type="date" min="'+dayKey()+'" value="'+dayKey()+'" required><label for="break-end">Last day of break</label><input class="field" id="break-end" name="end" type="date" min="'+dayKey()+'" required><label for="break-note">Note for your doctor (optional)</label><textarea class="field" id="break-note" name="note" rows="2" maxlength="240" placeholder="For example, I’ll be travelling"></textarea><button class="primary">Confirm break</button></form>';
+ return back(breakFrom)+hero('Care preferences','Take a care break')+card('<p class="muted">'+intro+'</p><div style="margin-top:14px">'+dates+'</div><p class="notice" role="status">'+escapeHtml(notice||(!b&&last?(last.closed?'Your last break was closed.':'Your last break ended '+prettyDay(last.end)+'.') :''))+'</p>');
+}
+function notifications(){
+ return [
+  ...state.breakRecords.flatMap((b,i)=>[{id:'break-'+i,title:'Care break scheduled',detail:dateRange(b)+' · Update saved for your doctor',target:'break'},...(b.closed||b.end<dayKey()?[{id:'break-ended-'+i,title:b.closed==='cancelled'?'Scheduled break cancelled':'Care break ended',detail:'Routine check-ins are active.',target:'break'}]:[])]).reverse(),
+  ...(!onBreak()&&dayPlan.some(([id])=>!(state.dayDone[today()]||[]).includes(id))?[{id:'routine-'+dayKey(),title:'Today’s routine check-in',detail:'Review your scheduled activities.',target:'plan'}]:[]),
+  ...state.bookings.map((b,i)=>({id:'booking-'+i,title:b.kind+' visit confirmed',detail:b.slot+' IST · Dr. Ananya Rao',target:'visit',visit:i})).reverse(),
+  {id:'report',title:'HbA1c report under review',detail:'Your last released result remains available.',target:'lab'},
+  {id:'plan',title:'Your care plan is ready',detail:'See your tasks for today.',target:'plan'}
+ ];
+}
+const unread=()=>notifications().filter(n=>!state.notificationRead.includes(n.id)).length;
+const activityCategories={medicine:'Medicine',meal:'Food',lunch:'Food',walk:'Workouts',rest:'Rest',hydration:'Food',stretch:'Workouts',dinner:'Food',checkin:'Rest'};
+const profileSections=['General','Activity','Food','Workouts','Medicine','Rest','Reports'];
+function activityHistory(category){
+ const entries=Object.entries(state.dayDone).map(([date,ids])=>({
+  date,items:ids.map(id=>dayPlan.find(item=>item[0]===id)).filter(item=>item&&(!category||activityCategories[item[0]]===category))
+ })).filter(group=>group.items.length).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ if(!entries.length)return card('<p class="muted">No '+(category?category.toLowerCase()+' ':'')+'activities have been recorded yet.</p>');
+ return entries.map(({date,items})=>'<h2 class="activityDate">'+escapeHtml(date)+'</h2>'+card(items.map(([id,label,scheduled])=>{
+  const timestamp=state.activityTimes[date]?.[id];
+  const completed=timestamp?new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date(timestamp))+' IST':'Time unavailable';
+  return '<div class="row activityRow"><div><h3>'+label+'</h3><p class="muted">'+activityCategories[id]+' · Scheduled '+scheduled+' IST</p><p class="muted">Logged '+escapeHtml(completed)+' · Patient reported</p></div><span class="tag">'+(state.activityOutcomes[date]?.[id]==='not-taken'?'Not taken':state.activityOutcomes[date]?.[id]==='skipped'?'Skipped':'Done')+'</span></div>';
+ }).join(''))).join('');
+}
+function doctorProfile(){
+ const tabs='<div class="profileTabs" role="group" aria-label="Patient profile sections">'+profileSections.map(name=>'<button class="'+(profileSection===name?'primary':'soft')+'" data-profile-section="'+name+'" aria-pressed="'+(profileSection===name)+'">'+name+'</button>').join('')+'</div>';
+ let details;
+ if(profileSection==='General')details=card('<h3>14-day care plan</h3><p class="muted">Member AV-1042 · Dr. Ananya Rao</p><p class="muted">Active goals · Weight management and HbA1c monitoring</p>')+breakCard()+sec('Latest recorded weight')+card('<span class="metric">'+latest().value.toFixed(1)+' <small>kg</small></span><p class="muted">'+escapeHtml(latest().date)+'</p>');
+ else if(profileSection==='Reports')details=card('<h3>HbA1c · 6.8%</h3><p class="muted">Last released · 4 Nov 2026</p><div class="actions">'+btn('View report history','lab','soft')+'</div>')+card('<h3>New HbA1c report</h3><p class="muted">Under review</p>');
+ else details=activityHistory(profileSection==='Activity'?null:profileSection);
+ return back('profile')+'<div class="avatar portrait portrait--patient profilePortrait" aria-hidden="true"><span>KR</span></div>'+hero('Doctor view · Demo','Kavitha R.')+tabs+details;
+}
+function scheduleDetails(){
+ const done=state.dayDone[today()]||[];
+ return back('home')+hero(today(),'Today’s schedule')+card('<div class="row"><h3>Appointments</h3>'+btn('Schedule a visit','book','soft')+'</div>')+sec('Scheduled activities','<span class="muted" data-task-count role="status">'+done.length+' of '+dayPlan.length+' logged</span>')+dayPlan.filter(([id])=>!done.includes(id)).map(([id,label,time,note],index)=>card('<div class="row"><div><h3>'+label+'</h3><p class="muted">'+activityCategories[id]+' · '+time+' IST</p></div>'+(index===0?'<span class="tag" data-up-next>Up next</span>':'')+'</div><p>'+note+'</p>'+taskControls(id,label),index)).join('')+(!dayPlan.some(([id])=>!done.includes(id))?card('<p role="status">All scheduled activities are logged.</p>'):'')+sec('Logged activities',btn('Activity history','history','textbtn'))+(done.length?card('<p data-completed-summary>'+done.length+' logged today. Full entries are stored in your profile.</p>'):card('<p class="muted" data-completed-summary>No activities logged yet today.</p>'));
+}
+function goalDetails(){
+ const w=contextFor('weight'),r=contextFor('lab');
+ return hero('Care plan','Goals & trends','Two active goals assigned by your doctor.')+
+ card('<h3>Weight management</h3><span class="metric">'+w.value+'</span><p class="muted">'+w.date+' · '+w.source+'</p>'+trend(weights().slice(-6),[68,77])+'<p>Starting measurement: 74.0 kg.</p><div class="actions">'+btn('View weight trend','weight','soft')+btn('Log weight','log')+'</div>')+
+ card('<h3>HbA1c monitoring</h3><span class="metric">'+r.value+'</span><p class="muted">'+r.date+' · '+r.source+'</p>'+trend([7.4,7.1,6.8],[6,8],'violet')+'<p>Earlier released results: 7.4%, then 7.1%. New report under review.</p><div class="actions">'+btn('View HbA1c trend','lab','soft')+'</div>',1);
+}
+function vitalDetails(){
+ return Object.entries(metrics).map(([key,r],i)=>card(reportHeading(r.label,readingIcons[key])+statusChip('Recorded')+'<span class="metric">'+r.value+'</span><p class="muted">'+r.source+' · '+r.date+'</p><ul class="history">'+r.history.map(([date,value])=>'<li><span>'+date+'</span><strong>'+value+'</strong></li>').join('')+'</ul><div class="actions"><button class="soft" data-reading="'+key+'">Open reading</button></div>',i)).join('');
+}
+const orbitIcons={
+ lipid:'<circle cx="12" cy="12" r="8"/><path d="M8 14c2-4 5-5 8-4m-7 6h.01m6-2h.01"/>',
+ glucose:'<path d="M12 3c4 5 7 8 7 12a7 7 0 1 1-14 0c0-4 3-7 7-12Z"/><path d="M9 15h6m-3-3v6"/>',
+ oxygen:'<path d="M12 3c3.5 4.3 6 7.2 6 10.6a6 6 0 1 1-12 0C6 10.2 8.5 7.3 12 3Z"/><path d="M9 15a3 3 0 0 0 2 2"/>',
+ pulse:'<path d="M3 12h4l2-4 3 8 2-4h7"/><path d="M20.8 9a4.4 4.4 0 0 0-8.8-1 4.4 4.4 0 0 0-8.8 1m2 6c2 2.1 4.5 4 6.8 6 2.3-2 4.8-3.9 6.8-6"/>',
+ steps:'<ellipse cx="8" cy="8" rx="2.6" ry="4" transform="rotate(-19 8 8)"/><ellipse cx="9.2" cy="15.1" rx="2" ry="1.5" transform="rotate(-19 9.2 15.1)"/><ellipse cx="16" cy="12" rx="2.6" ry="4" transform="rotate(19 16 12)"/><ellipse cx="14.8" cy="19.1" rx="2" ry="1.5" transform="rotate(19 14.8 19.1)"/>',
+ vial:'<path d="M9 3h6m-5 0v6l-4.2 7.2a3 3 0 0 0 2.6 4.5h7.2a3 3 0 0 0 2.6-4.5L14 9V3M8 14h8"/>',
+ report:'<path d="M7 3h7l4 4v14H6V3h1Zm7 0v5h4M9 12h6m-6 4h6"/>'
+};
+const orbitIcon=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+orbitIcons[name]+'</svg>';
+const readingIcons={pulse:'pulse',oxygen:'oxygen',steps:'steps',pressure:'pulse'};
+const reportHeading=(name,icon)=>'<div class="reportHead"><span class="reportIcon">'+orbitIcon(icon)+'</span><h3>'+name+'</h3></div>';
+const statusChip=(label,review=false)=>'<span class="reportStatus'+(review?' review':'')+'">'+label+'</span>';
+function labStatus(report){
+ if(report.status==='Under review')return statusChip('Under review',true);
+ return statusChip('Released')+statusChip(report.icon==='vial'?'Above demo goal':'No reference range provided');
+}
+function orbitPosition(index,count,active=1){
+ const x=count===4?[13,36,64,87][index]:[50,80,20][(index-active+3)%3],t=x/100;
+ return [x,156-428*t*(1-t)];
+}
+const wearableOrbit=[
+ {value:'98%',icon:'oxygen',name:'Blood oxygen',key:'oxygen'},
+ {value:'68 bpm',icon:'pulse',name:'Resting heart rate',key:'pulse'},
+ {value:'6,420',icon:'steps',name:'Daily steps',key:'steps'}
+].map(item=>({...item,detail:metrics[item.key].value,trio:item.key==='steps'?metricTrio(metrics[item.key].history[0][1],metrics[item.key].value,'7,000 steps'):null,description:metrics[item.key].date+' · '+metrics[item.key].source,action:'<button class="soft" data-reading="'+item.key+'">View reading history</button>'}));
+let selectedExtraLab=0;
+const extraLabs=[
+ {value:'104 mg/dL',icon:'glucose',name:'Fasting glucose',detail:'104 mg/dL',description:'Sample result · Released 4 Nov 2026'},
+ {value:'185 mg/dL',icon:'lipid',name:'Total cholesterol',detail:'185 mg/dL',description:'Sample result · Released 4 Nov 2026'}
+];
+const labArtwork='<svg class="labArtwork" viewBox="0 0 120 96" fill="none" aria-hidden="true"><defs><linearGradient id="labPaper" x2="1" y2="1"><stop stop-color="#f6fafe"/><stop offset="1" stop-color="#b9d1ff"/></linearGradient><linearGradient id="labGlass" x2="1" y2="1"><stop stop-color="#e8ffff"/><stop offset=".57" stop-color="#94d7e9"/><stop offset="1" stop-color="#609abc"/></linearGradient><linearGradient id="labLiquid" x2="1" y2="1"><stop stop-color="#6fa6e6"/><stop offset=".58" stop-color="#5684ba"/><stop offset="1" stop-color="#4a627f"/></linearGradient></defs><ellipse cx="62" cy="84" rx="42" ry="7" fill="#465970" opacity=".2"/><g class="labObjects"><g transform="rotate(12 78 44)"><rect x="62" y="16" width="39" height="57" rx="8" fill="#5272a5"/><rect x="58" y="13" width="40" height="57" rx="8" fill="url(#labPaper)" stroke="#fff" stroke-width="1.5"/><path d="M67 27h22m-22 8h17m-17 8h20" stroke="#5e85bf" stroke-width="2.4" stroke-linecap="round"/><circle cx="79" cy="56" r="7" fill="#86b0e1"/><path d="m76 55 2 2 4-4" stroke="#3a4a5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M28 18h22m-19 0v22L17 64a8 8 0 0 0 7 12h30a8 8 0 0 0 7-12L47 40V18" fill="url(#labGlass)" stroke="#5688a6" stroke-width="2.2" stroke-linecap="round"/><path d="M23 58c10-5 20 5 33 1l4 8a5 5 0 0 1-5 6H23a5 5 0 0 1-4-7z" fill="url(#labLiquid)"/><path d="M34 23v16L23 59" stroke="#fff" stroke-opacity=".82" stroke-width="2" stroke-linecap="round"/><g class="labBubbles" fill="#fff"><circle cx="35" cy="63" r="2.3"/><circle cx="43" cy="57" r="2"/><circle cx="40" cy="47" r="2.8"/></g></g></svg>';
+const labOrbit=[
+ {value:'6.8%',icon:'vial',name:'Released HbA1c',detail:'6.8%',description:'Released · 4 Nov 2026',action:btn('View result and trend','lab','soft')},
+ {status:'Under review',value:'In review',icon:'report',name:'New HbA1c report',detail:'Under review',description:'The last released result remains available.',action:btn('View report status','lab','soft')},
+ ...extraLabs.map((item,i)=>({...item,action:'<button class="soft" data-extra-lab="'+i+'">View result</button>'}))
+];
+const orbitSelection={wearable:1,reports:0};
+function orbitPanel(id,items){
+ const active=orbitSelection[id],isWearable=id==='wearable';
+ const positions=items.map((_,i)=>orbitPosition(i,items.length,active));
+ return '<section class="orbitPanel" data-orbit="'+id+'"><div class="orbitStage"><svg class="orbitArc" viewBox="0 0 400 117" preserveAspectRatio="none" aria-hidden="true"><path d="M0 111 Q200 -103 400 111"/></svg><div class="orbitDevice '+(isWearable?'wristDevice':'labIcon')+'" aria-hidden="true">'+(isWearable?'<img class="wristArt" src="demo-8620d9337c6f.webp" alt="">':labArtwork)+'</div>'+items.map((item,i)=>'<button class="orbitButton" data-orbit-index="'+i+'" aria-label="'+item.name+' · '+item.value+'" aria-pressed="'+(i===active)+'" style="--at:'+positions[i][0]+'%;--top:'+positions[i][1]+'px">'+'<strong class="orbitValue" aria-hidden="true">'+item.value+'</strong><span aria-hidden="true">'+orbitIcon(item.icon)+'</span></button>').join('')+'</div><div class="orbitScroller" tabindex="0" role="region" aria-label="'+(isWearable?'Wearable readings':'Lab reports')+'. Scroll sideways.">'+items.map((item,i)=>'<article class="orbitSlide'+(i===active?' is-active':'')+'">'+reportHeading(item.name,item.icon)+(isWearable?statusChip('Recorded'):labStatus(item))+(item.trio||'<span class="metric">'+item.detail+'</span>')+'<p class="muted">'+item.description+'</p><div class="actions">'+item.action+'</div></article>').join('')+'</div></section>';
+}
+function syncOrbit(panel,index){
+ if(orbitSelection[panel.dataset.orbit]===index)return;
+ orbitSelection[panel.dataset.orbit]=index;
+ const buttons=panel.querySelectorAll('.orbitButton');
+ buttons.forEach((button,i)=>{
+  button.setAttribute('aria-pressed',i===index);
+  if(panel.dataset.orbit==='wearable'){
+   const [x,y]=orbitPosition(i,buttons.length,index);
+   button.style.setProperty('--at',x+'%');
+   button.style.setProperty('--top',y+'px');
+  }
+ });
+ panel.querySelectorAll('.orbitSlide').forEach((slide,i)=>slide.classList.toggle('is-active',i===index));
+}
+const orbitAnimations=new WeakMap();
+function stopOrbit(rail){
+ const frame=orbitAnimations.get(rail);
+ if(frame)cancelAnimationFrame(frame);
+ orbitAnimations.delete(rail);
+ rail.classList.remove('is-sliding');
+}
+function scrollOrbit(panel,index,smooth){
+ const rail=panel.querySelector('.orbitScroller'),slide=rail.children[index];
+ stopOrbit(rail);
+ const start=rail.scrollLeft,box=slide.getBoundingClientRect();
+ const target=Math.max(0,Math.min(rail.scrollWidth-rail.clientWidth,start+box.left+box.width/2-rail.getBoundingClientRect().left-rail.clientWidth/2));
+ if(!smooth||Math.abs(target-start)<1){rail.scrollLeft=target;return;}
+ const began=performance.now(),duration=Math.min(590,340+Math.abs(target-start)*.23);
+ rail.classList.add('is-sliding');
+ function animate(now){
+  if(!rail.isConnected){stopOrbit(rail);return;}
+  const progress=Math.min(1,(now-began)/duration);
+  rail.scrollLeft=start+(target-start)*(1-Math.pow(1-progress,3));
+  if(progress<1)orbitAnimations.set(rail,requestAnimationFrame(animate));
+  else{stopOrbit(rail);syncOrbit(panel,index);}
+ }
+ orbitAnimations.set(rail,requestAnimationFrame(animate));
+}
+function setupOrbits(){
+ screen.querySelectorAll('.orbitPanel').forEach(panel=>{
+  const rail=panel.querySelector('.orbitScroller');
+  scrollOrbit(panel,orbitSelection[panel.dataset.orbit],false);
+  for(const event of ['pointerdown','wheel','keydown'])rail.addEventListener(event,()=>stopOrbit(rail),{passive:true});
+  let settle;
+  rail.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(()=>{
+   if(orbitAnimations.has(rail))return;
+   const slides=[...rail.children],offset=slides[0].offsetLeft;
+   const nearest=slides.reduce((best,slide,i)=>Math.abs(slide.offsetLeft-offset-rail.scrollLeft)<Math.abs(slides[best].offsetLeft-offset-rail.scrollLeft)?i:best,0);
+   const atEnd=rail.scrollLeft>0&&rail.scrollWidth-rail.clientWidth-rail.scrollLeft<2;
+   syncOrbit(panel,atEnd?slides.length-1:nearest);
+  },100);},{passive:true});
+ });
+}
+const registeredHome={line:'Apt 402, Greenview Residency',area:'Jubilee Hills, Hyderabad',pin:'500033',notes:''};
+if(state.homeAddress===undefined)state.homeAddress=registeredHome;
+let homeDraft=null,homeSlot='',addressFrom='book';
+const visitAddress=()=>homeDraft||state.homeAddress;
+const addressLabel=a=>[a.line,a.area,a.pin].filter(Boolean).join(', ');
+function serviceMap(address){
+ return '<div class="homeMap"><svg viewBox="0 0 350 115" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="350" height="115" fill="#dceafb"/><path d="M0 23H350M0 89H350M53 0V115M296 0V115M0 105L350 6M0 49L350 72" stroke="#f8fcff" stroke-width="10" fill="none"/><path d="M171 0v115M0 60h350" stroke="#b0ccec" stroke-width="5" fill="none"/><path d="M175 79c-7-11-21-22-21-35a21 21 0 1 1 42 0c0 13-14 24-21 35z" fill="#285488"/><circle cx="175" cy="44" r="7" fill="white"/></svg><div class="mapLabel">Illustrative map · registered address</div></div>';
+}
+function homeCard(address,edit=true){
+ if(!address)return card('<h3>No saved address</h3><p class="muted">Add an address before choosing a home visit.</p>'+btn('Add address','homeAddress','soft'));
+ return card('<h3>'+(edit?(homeDraft?'Address for this visit':'Registered home address'):'Visit address')+'</h3><p class="addressLine">'+escapeHtml(addressLabel(address))+'</p>'+(address.notes?'<p class="muted">'+escapeHtml(address.notes)+'</p>':'')+serviceMap(address)+(edit?'<div class="actions">'+btn('Change address','homeAddress','soft')+(homeDraft&&state.homeAddress?'<button type="button" class="textbtn" data-use-registered>Use registered address</button>':'')+'</div>':''));
+}
+function addressEditor(){
+ const a=visitAddress()||{};
+ return back(addressFrom)+hero('Home visit','Visit address')+card('<form id="homeAddressForm" class="addressForm"><label for="home-line">Flat, building and street</label><input class="field" id="home-line" name="line" autocomplete="address-line1" maxlength="140" required value="'+escapeHtml(a.line||'')+'"><label for="home-area">Area and city</label><input class="field" id="home-area" name="area" autocomplete="address-level2" maxlength="100" required value="'+escapeHtml(a.area||'')+'"><label for="home-pin">PIN code</label><input class="field" id="home-pin" name="pin" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required value="'+escapeHtml(a.pin||'')+'"><label for="home-notes">Landmark or access notes (optional)</label><textarea class="field" id="home-notes" name="notes" rows="2" maxlength="180">'+escapeHtml(a.notes||'')+'</textarea><label><input type="checkbox" name="remember"> Save as my registered address</label><p class="notice" id="home-error" role="alert"></p><div class="actions"><button class="primary">Use this address</button></div></form>');
+}
+const openSlots=()=>slotsByKind[kind].filter(slot=>!state.bookings.some(b=>b.slot===slot));
+function saveVisit(slot,address){
+ if(!openSlots().includes(slot)||kind==='Home'&&!address)return;
+ selectedVisit=state.bookings.length;
+ state.bookings.push({kind,slot,...(address?{address:{...address}}:{})});
+ homeDraft=null;homeSlot='';save();move('visit');
+}
+function weightForm(){
+ const initial=latest().value.toFixed(1);
+ const wheel=(part,min,max,label)=>'<div class="weightWheel" data-wheel="'+part+'" role="spinbutton" tabindex="0" aria-label="'+label+'" aria-valuemin="'+min+'" aria-valuemax="'+max+'">'+Array.from({length:max-min+1},(_,i)=>'<button type="button" tabindex="-1" data-wheel-value="'+i+'">'+(i+min)+'</button>').join('')+'</div>';
+ return '<form id="weightForm" class="weightEntry"><div class="weightPicker">'+wheel('whole',1,999,'Whole kilograms')+'<span class="weightDecimal" aria-hidden="true">.</span>'+wheel('fraction',0,9,'Tenths of a kilogram')+'<span aria-hidden="true">kg</span></div><output class="weightPreview">'+initial+' kg</output><div data-keypad hidden><label for="value">Weight in kilograms</label><input class="field" id="value" name="value" type="number" inputmode="decimal" min="1" max="999" step=".1" value="'+initial+'" required></div><div class="actions"><button class="soft" type="button" data-weight-mode>Use keypad</button><button class="primary">Save reading</button></div></form>';
+}
+function syncWeight(form){
+ const [whole,fraction]=[...form.querySelectorAll('.weightWheel')].map((wheel,i)=>{
+  const index=Math.max(0,Math.min(wheel.children.length-1,Math.round(wheel.scrollTop/48)));
+  const old=Number(wheel.dataset.previousIndex??index);
+  for(let row=Math.max(0,Math.min(old,index)-3);row<=Math.min(wheel.children.length-1,Math.max(old,index)+3);row++){
+   const distance=row-wheel.scrollTop/48,step=Math.min(3,Math.abs(distance)),style=wheel.children[row].style;
+   style.setProperty('--wheel-angle',(Math.max(-3,Math.min(3,distance))*-19)+'deg');
+   style.setProperty('--wheel-scale',1-step*.065);
+   style.setProperty('--wheel-opacity',1-step*.15);
+  }
+  wheel.dataset.previousIndex=index;
+  wheel.querySelector('[aria-current=true]')?.removeAttribute('aria-current');
+  wheel.children[index].setAttribute('aria-current','true');
+  const value=index+(i===0?1:0);
+  wheel.setAttribute('aria-valuenow',value);
+  return value;
+ });
+ const value=(Math.min(999,whole+fraction/10)).toFixed(1);
+ form.elements.value.value=value;
+ form.querySelector('.weightPreview').textContent=value+' kg';
+}
+function setupWeight(form,value){
+ const tenths=Math.round(value*10);
+ const wheels=form.querySelectorAll('.weightWheel');
+ wheels[0].scrollTo({top:(Math.floor(tenths/10)-1)*48,behavior:'instant'});
+ wheels[1].scrollTo({top:(tenths%10)*48,behavior:'instant'});
+ syncWeight(form);
+}
+const planPackageDetails=()=>sec('Package details')+card('<dl class="details"><div><dt>Member</dt><dd>Kavitha R.</dd></div><div><dt>Start date</dt><dd>18 Nov 2026</dd></div><div><dt>End date</dt><dd>1 Dec 2026</dd></div><div><dt>Assigned doctor</dt><dd>Dr. Ananya Rao</dd></div><div><dt>Price</dt><dd>Not provided</dd></div><div><dt>Payment</dt><dd>Paid · demo</dd></div></dl>');
+const homeGoalCards=()=>sec('Goals & trends',btn('View all','goals','textbtn'))+'<div class="grid">'+summary()+summary(true)+'</div>';
+const myDoctorSection=()=>sec('My doctor')+doctor(true);
+const wearableSection=()=>sec('Wearable readings',btn('View all','vitals','textbtn'))+orbitPanel('wearable',wearableOrbit);
+function content(){
+ switch(page){
+ case 'home':return hero(today(),'Your care,<br>in focus.','Kavitha, see your progress and what’s next.')+packageBanner()+daily()+homeGoalCards()+wearableSection()+(labOrbit.length?sec('Lab reports',btn('View all','labReports','textbtn'))+orbitPanel('reports',labOrbit):'')+sec('Other actions')+next()+upcomingVisit()+myDoctorSection();
+ case 'goals':return goalDetails();
+ case 'labReports':return back('home')+hero('Lab','Lab reports')+labOrbit.map((r,i)=>card(reportHeading(r.name,r.icon)+labStatus(r)+'<span class="metric">'+r.detail+'</span><p class="muted">'+r.description+'</p><div class="actions">'+r.action+'</div>',i)).join('');
+ case 'extraLab':{const r=extraLabs[selectedExtraLab];return back('labReports')+hero('Released lab result',r.name)+card(reportHeading('Result',r.icon)+labStatus(r)+'<span class="metric">'+r.value+'</span><p class="muted">'+r.description+'</p>');}
+ case 'schedule':return scheduleDetails();
+ case 'doctor':return hero('Care team','My doctor','Message your doctor or book an available appointment.')+doctor(true)+upcomingVisit()+sec('Previous appointments')+visitHistory();
+ case 'profile':return back('home')+'<div class="avatar portrait portrait--patient profilePortrait" aria-hidden="true"><span>KR</span></div>'+hero('Member profile','Kavitha R.')+card('<h3>14-day subscription</h3><p class="muted">Active · Member AV-1042</p><div class="actions">'+btn('View care plan','plan')+btn('Manage care break','break','soft')+btn('Activity history','history','soft')+btn('Preview doctor view','doctorProfile','soft')+'</div>')+breakCard();
+ case 'weight':return back('goals')+hero('Weight management','Weight trend')+card('<div class="row"><div><h3>Latest weight</h3><span class="metric">'+latest().value.toFixed(1)+' <small>kg</small></span></div><span class="tag">'+latest().date+'</span></div>'+trend(weights().slice(-6),[68,77])+'<p class="muted">Baseline 74.0 kg · Latest '+latest().value.toFixed(1)+' kg</p><div class="actions">'+btn('Log weight','log')+btn('Ask my doctor','chat','soft')+'</div>');
+ case 'lab':return back('goals')+hero('HbA1c monitoring','HbA1c trend')+card(reportHeading('HbA1c result','vial')+labStatus(labOrbit[0])+'<span class="tag">4 Nov 2026</span><span class="metric">6.8 <small>%</small></span>'+trend([7.4,7.1,6.8],[6,8],'violet')+'<p class="muted">Previous released results: 7.4%, 7.1%.</p><div class="actions">'+btn('Ask my doctor','chat','soft')+'</div>')+sec('Report status')+card(reportHeading('New HbA1c report','report')+labStatus(labOrbit[1])+'<p class="muted">Your care team will share the next update here.</p>');
+ case 'log':return back('weight')+hero('Weight management','Log weight')+card(weightForm());
+ case 'history':return back('profile')+hero('My profile','Activity history')+activityHistory();
+ case 'doctorProfile':return doctorProfile();
+ case 'chat':return chat();
+ case 'break':return breakScreen();
+ case 'notifications':return back(inboxFrom)+hero('Updates','Notifications')+sec('Your inbox',unread()?'<button class="textbtn" data-mark-all>Mark all read</button>':'')+notifications().map(n=>card('<div class="row"><h3>'+escapeHtml(n.title)+'</h3>'+(!state.notificationRead.includes(n.id)?'<span class="tag">New</span>':'')+'</div><p class="muted">'+escapeHtml(n.detail)+'</p><div class="actions"><button class="soft" data-open-notification="'+n.id+'">View update</button></div>')).join('');
+ case 'plan':
+ case 'package':return back('home')+hero('Active subscription','Your package')+packageBanner(false)+planPackageDetails()+homeGoalCards()+myDoctorSection()+wearableSection();
+ case 'vitals':return back('home')+hero('Your measurements','Vitals & readings')+sec('Tracked readings',btn('Device','device','textbtn'))+vitalDetails();
+ case 'reading':{const r=metrics[selectedReading];return back('vitals')+hero('Tracked reading',r.label)+card(reportHeading('Latest reading',readingIcons[selectedReading])+statusChip('Recorded')+'<span class="metric">'+r.value+'</span><p class="muted">'+r.date+' · '+r.source+'</p><ul class="history">'+r.history.map(([date,value])=>'<li><span>'+date+'</span><strong>'+value+'</strong></li>').join('')+'</ul><div class="actions">'+btn('Ask my doctor','chat')+'</div>');}
+ case 'device':return back('vitals')+hero('Device','Wearable readings')+card('<span class="tag">Sample data</span><h2>Wearable preview</h2><p class="muted">Resting heart rate, blood oxygen and daily steps. Last sample · 21 Nov 2026, 7:35 AM IST.</p><div class="actions">'+btn('View tracked readings','vitals','soft')+'</div>');
+ case 'homeAddress':return addressEditor();
+ case 'confirmHome':return back('book')+hero('Home visit','Confirm your visit')+card('<h3>Home consultation with '+clinician.name+'</h3><p class="muted">'+escapeHtml(homeSlot)+' IST · '+clinician.specialty+'</p>')+homeCard(visitAddress())+(visitAddress()&&openSlots().includes(homeSlot)?card('<button type="button" class="primary" data-confirm-home>Confirm home visit</button>'):card('<p>Review your address and select an available time.</p>'));
+ case 'book':return back('doctor')+hero('Dr. Ananya Rao','Book a visit','Select a visit type and an available time. Times are in IST.')+card('<div class="actions">'+Object.keys(slotsByKind).map(k=>'<button class="'+(k===kind?'primary':'soft')+'" data-kind="'+k+'" aria-pressed="'+(k===kind)+'">'+k+'</button>').join('')+'</div>')+(kind==='Home'?homeCard(visitAddress()):'')+card('<h3>Available times</h3><div class="list">'+(openSlots().filter(()=>kind!=='Home'||visitAddress()).map(s=>'<button class="soft" data-slot="'+s+'">'+s+'</button>').join('')||'<p class="muted">'+(kind==='Home'&&!visitAddress()?'Add an address to see times.':'No slots available for this visit type.')+'</p>')+'</div>');
+ case 'visit':{const b=Object.hasOwn(sampleVisits,selectedVisit)?sampleVisits[selectedVisit]:state.bookings[selectedVisit];return back('doctor')+hero('Appointment',b?'Visit details':'Upcoming visits')+(b?card('<h3>'+escapeHtml(b.kind)+' with Dr. Ananya Rao</h3><p class="muted">'+escapeHtml(b.slot)+' IST · '+(b.sample?(b.completed?'Sample · Completed':'Sample appointment'):(bookingTime(b.slot)<Date.now()?'Past booking':'Confirmed in demo'))+'</p>'+(b.topic?'<p class="muted">'+b.topic+'</p>':'')+'<div class="actions">'+btn('Message doctor','chat','soft')+'</div>')+(b.kind==='Home'?(b.address?homeCard(b.address,false):card('<p class="muted">This earlier booking has no address on file. Message your care team to confirm the location.</p>')):''):visits());}
+ }
+}
+function render(){
+ document.body.dataset.page=page==='plan'?'package':page;
+ document.body.classList.toggle('chatOpen',page==='chat');
+ document.querySelector('header').inert=page==='chat';nav.inert=page==='chat';
+ const count=unread(),badge=document.querySelector('.bell .badge');
+ badge.hidden=!count;badge.textContent=count;
+ document.querySelector('.bell').setAttribute('aria-label',count?'Notifications, '+count+' unread':'Notifications');
+ screen.innerHTML=content();
+ setupOrbits();
+ if(page==='log'){
+  const form=screen.querySelector('#weightForm');
+  setupWeight(form,latest().value);
+  form.querySelectorAll('.weightWheel').forEach(wheel=>wheel.addEventListener('scroll',()=>{if(!form.querySelector('.weightPicker').hidden)syncWeight(form);},{passive:true}));
+ }
+ if(page==='chat'){const thread=screen.querySelector('.thread');thread.scrollTop=thread.scrollHeight;}
+ nav.innerHTML=pages.map(([id,label,icon])=>'<button data-tab data-go="'+id+'" '+((page===id||id==='plan'&&page==='package'||id==='goals'&&['weight','lab','log'].includes(page)||id==='doctor'&&['chat','book','visit'].includes(page))?'aria-current="page"':'')+'><svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icon+'</svg>'+label+'</button>').join('');
+}
+function move(target, focus=true,backward=false){
+ if(!routes.includes(target)||target===page||moving)return;
+ const old=page;
+ if(old==='chat')finishCall();
+ if(previousPages.at(-1)===target)previousPages.pop();
+ else if(!backward)previousPages.push(old);
+ if(target==='homeAddress'&&!backward)addressFrom=old;
+ if(target==='notifications'&&!backward)inboxFrom=old;
+ if(target==='break'&&!backward)breakFrom=old;
+ if(target==='chat'){chatFrom=old;attachment=contextFor(old);}
+ document.documentElement.style.setProperty('--dir',routes.indexOf(target)>=routes.indexOf(old)?1:-1);
+ function update(){page=target;notice='';render();scrollTo(0,0);if(focus)screen.querySelector('h1')?.focus({preventScroll:true});}
+ if(target!=='chat'&&old!=='chat'&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){moving=true;document.startViewTransition(update).finished.finally(()=>{moving=false;});}else update();
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el||moving)return;
+ if(el.hasAttribute('data-chat-call')){
+  const status=screen.querySelector('[data-call-status]');
+  if(callStartedAt===null){callStartedAt=Date.now();el.textContent='End call';status.textContent='Demo call in progress';}
+  else{
+   const entry=finishCall(),thread=screen.querySelector('.thread');
+   thread.insertAdjacentHTML('beforeend',callEntry(entry));
+   thread.scrollTop=thread.scrollHeight;
+   el.textContent='Call';status.textContent='Demo call logged';
+  }
+  return;
+ }
+ if(el.dataset.taskMenu){showTaskSheet(el);return;}
+ if(el.hasAttribute('data-sheet-close')){document.querySelector('#task-sheet').close();return;}
+ if(el.dataset.sheetOutcome){
+  document.querySelector('#task-sheet').close();
+  if(sheetTask?.isConnected){sheetTask.dataset.outcome=el.dataset.sheetOutcome;sheetTask.focus();sheetTask.click();}
+  return;
+ }
+ if(el.hasAttribute('data-doctor-details')){showDoctor();return;}
+ if(el.hasAttribute('data-doctor-close')){document.querySelector('#physician-dialog').close();return;}
+ if(el.hasAttribute('data-use-registered')){homeDraft=null;render();return;}
+ if(el.hasAttribute('data-confirm-home')){if(kind==='Home')saveVisit(homeSlot,visitAddress());return;}
+ if(el.hasAttribute('data-banner-toggle')){
+  state.bannerMinimized=!state.bannerMinimized;save();
+  const banner=el.closest('.bannerShell');banner.outerHTML=packageBanner();
+  screen.querySelector('[data-banner-toggle]').focus({preventScroll:true});return;
+ }
+ if(el.dataset.wheelValue!==undefined){el.closest('.weightWheel').scrollTo({top:Number(el.dataset.wheelValue)*48,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;}
+ if(el.hasAttribute('data-weight-mode')){
+  const form=el.closest('form'),picker=form.querySelector('.weightPicker'),keypad=form.querySelector('[data-keypad]');
+  if(picker.hidden){
+   if(!form.elements.value.reportValidity())return;
+   const value=Number(form.elements.value.value);
+   picker.hidden=false;keypad.hidden=true;setupWeight(form,value);el.textContent='Use keypad';form.querySelector('.weightWheel').focus();
+  }else{
+   syncWeight(form);picker.hidden=true;keypad.hidden=false;el.textContent='Use wheels';form.elements.value.focus();
+  }
+  return;
+ }
+ if(el.dataset.extraLab!==undefined){selectedExtraLab=Number(el.dataset.extraLab);move('extraLab');return;}
+ if(el.dataset.orbitIndex!==undefined){const panel=el.closest('.orbitPanel'),index=Number(el.dataset.orbitIndex);syncOrbit(panel,index);scrollOrbit(panel,index,!matchMedia('(prefers-reduced-motion: reduce)').matches);return;}
+ if(el.dataset.profileSection){const left=el.closest('.profileTabs').scrollLeft;profileSection=el.dataset.profileSection;render();const tabs=screen.querySelector('.profileTabs');tabs.scrollLeft=left;tabs.querySelector('[aria-pressed=true]').focus({preventScroll:true});return;}
+ if(el.dataset.task){
+  const eventDay=today(),done=state.dayDone[eventDay]||[],rail=el.closest('.dayRail'),taskCard=el.closest('.card');
+  if(done.includes(el.dataset.task))return;
+  state.dayDone[eventDay]=[...done,el.dataset.task];
+  if(['not-taken','skipped'].includes(el.dataset.outcome)){state.activityOutcomes[eventDay]??={};state.activityOutcomes[eventDay][el.dataset.task]=el.dataset.outcome;}
+  state.activityTimes[eventDay]??={};
+  state.activityTimes[eventDay][el.dataset.task]=new Date().toISOString();
+  save();el.disabled=true;
+  const finish=()=>{
+   if(!taskCard.isConnected)return;
+   const focused=document.activeElement===el||document.activeElement===document.body;
+   const next=taskCard.nextElementSibling?.querySelector('[data-task]')||taskCard.previousElementSibling?.querySelector('[data-task]');
+   const count=state.dayDone[eventDay].length;
+   taskCard.remove();
+   const progress=screen.querySelector('[data-task-count]');
+   progress.textContent=count+' of '+dayPlan.length+' logged';
+   const summary=screen.querySelector('[data-completed-summary]');
+   if(summary)summary.textContent=count+' logged today. Full entries are stored in your profile.';
+   const first=screen.querySelector('.card:not(.leaving) [data-task]');
+   if(first){
+    const firstCard=first.closest('.card'),label=firstCard.querySelector('[data-task-label]');
+    if(label)label.textContent='Up next';
+    else if(!firstCard.querySelector('[data-up-next]'))firstCard.querySelector('.row').insertAdjacentHTML('beforeend','<span class="tag" data-up-next>Up next</span>');
+   }else if(count===dayPlan.length&&!screen.querySelector('[data-task]')&&!screen.querySelector('[data-all-done]')){
+    const empty=card('<p data-all-done role="status">All scheduled activities are logged.</p>');
+    if(rail&&rail.isConnected){rail.insertAdjacentHTML('afterend',empty);rail.remove();}
+    else if(!rail)progress.closest('.section').insertAdjacentHTML('afterend',empty);
+   }
+   if(focused)(next?.isConnected&&!next.disabled?next:screen.querySelector('h1'))?.focus({preventScroll:true});
+  };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  taskCard.classList.add('leaving');setTimeout(finish,280);return;
+ }
+ if(el.hasAttribute('data-end-break')){
+  const b=currentBreak();if(!b)return;
+  b.closed=b.start>dayKey()?'cancelled':'resumed';
+  state.messages.push(b.closed==='cancelled'?'I’ve cancelled my scheduled care break.':'I’ve resumed my routine care check-ins.');
+  save();notice=b.closed==='cancelled'?'Break cancelled. Update saved for your doctor.':'Check-ins resumed. Update saved for your doctor.';render();screen.querySelector('h1')?.focus();return;
+ }
+ if(el.hasAttribute('data-mark-all')){state.notificationRead=notifications().map(n=>n.id);save();render();return;}
+ if(el.dataset.openNotification){
+  const n=notifications().find(x=>x.id===el.dataset.openNotification);
+  if(!n)return;
+  if(!state.notificationRead.includes(n.id))state.notificationRead.push(n.id);
+  if(n.visit!==undefined)selectedVisit=n.visit;
+  save();move(n.target);return;
+ }
+ if(el.hasAttribute('data-read-update')){state.updateRead=true;save();render();return;}
+ if(el.dataset.back){goBack(el.dataset.back);return;}
+ if(el.hasAttribute('data-remove')){const draft=screen.querySelector('#message').value;attachment=null;render();const field=screen.querySelector('#message');field.value=draft;field.focus();return;}
+ if(el.dataset.prompt){const field=screen.querySelector('#message');field.value=el.dataset.prompt;field.focus();return;}
+ if(el.dataset.reading){selectedReading=el.dataset.reading;move('reading');return;}
+ if(el.dataset.go){if(el.hasAttribute('data-tab'))previousPages.length=0;move(el.dataset.go,true,el.hasAttribute('data-tab'));return;}
+ if(el.dataset.kind){kind=el.dataset.kind;render();screen.querySelector('[aria-pressed=true]')?.focus();return;}
+ if(el.dataset.visit!==undefined){selectedVisit=el.dataset.visit;move('visit');return;}
+ if(el.dataset.slot&&openSlots().includes(el.dataset.slot)){if(kind==='Home'){if(visitAddress()){homeSlot=el.dataset.slot;move('confirmHome');}}else saveVisit(el.dataset.slot);}
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const data=new FormData(e.target);
+ if(e.target.id==='homeAddressForm'){
+  const next=Object.fromEntries(['line','area','pin','notes'].map(key=>[key,String(data.get(key)||'').trim()]));
+  if(!next.line||!next.area||!/^\d{6}$/.test(next.pin)){screen.querySelector('#home-error').textContent='Enter a street address, area and city, and a six-digit PIN code.';return;}
+  if(data.get('remember')){state.homeAddress=next;homeDraft=null;save();}else homeDraft=next;
+  move(addressFrom);return;
+ }
+ if(e.target.id==='breakForm'){
+  const start=data.get('start'),end=data.get('end'),note=String(data.get('note')||'').trim();
+  if(!start||!end||start<dayKey()||end<start){notice='Choose a start date today or later and an end date on or after the start.';render();const form=screen.querySelector('#breakForm');form.elements.start.value=start;form.elements.end.value=end;form.elements.note.value=note;form.elements.end.focus();return;}
+  if(currentBreak())return;
+  const record={start,end,note};state.breakRecords.push(record);
+  state.messages.push('I’m taking a care break '+dateRange(record)+'.'+(note?' '+note:''));
+  save();notice='Care break saved in your conversation with Dr. Rao.';render();screen.querySelector('h1')?.focus();return;
+ }
+ if(e.target.id==='weightForm'){if(!e.target.querySelector('.weightPicker').hidden)syncWeight(e.target);const value=Number(e.target.elements.value.value);if(!Number.isFinite(value)||value<1||value>999)return;state.weights.push({value,date:today()});save();move('weight');}
+ if(e.target.id==='chatForm'){const message=data.get('message').trim();if(!message)return;state.messages.push({text:message,reading:attachment});attachment=null;save();notice='Message saved in this demo.';render();screen.querySelector('#message').focus();}
+});
+document.addEventListener('keydown',event=>{
+ const wheel=event.target.closest?.('.weightWheel');
+ if(!wheel||!['ArrowUp','ArrowDown','Home','End'].includes(event.key))return;
+ event.preventDefault();
+ const top={ArrowUp:wheel.scrollTop-48,ArrowDown:wheel.scrollTop+48,Home:0,End:(wheel.children.length-1)*48}[event.key];
+ wheel.scrollTop=top;syncWeight(wheel.closest('form'));
+});
+document.addEventListener('keydown',event=>{
+ if(page!=='chat'||document.querySelector('#physician-dialog')?.open)return;
+ if(event.key==='Escape'){event.preventDefault();goBack(chatFrom);return;}
+ if(event.key!=='Tab')return;
+ const controls=[...screen.querySelectorAll('.chatSheet button,.chatSheet textarea')];
+ const first=controls[0],last=controls.at(-1);
+ if(event.shiftKey&&(document.activeElement===first||document.activeElement===screen.querySelector('h1'))){event.preventDefault();last.focus();}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+});
+function syncChatViewport(){
+ const viewport=window.visualViewport;
+ if(!viewport)return;
+ const root=document.documentElement;
+ root.style.setProperty('--chat-height',viewport.height+'px');
+ root.style.setProperty('--chat-top',viewport.offsetTop+'px');
+}
+window.visualViewport?.addEventListener('resize',syncChatViewport);
+window.visualViewport?.addEventListener('scroll',syncChatViewport);
+syncChatViewport();
+const depth=document.querySelector('.depth');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let offsetX=0,offsetY=0,targetX=0,targetY=0,frameId=0;
+function motionFrame(){
+ offsetX+=(targetX-offsetX)*.1;offsetY+=(targetY-offsetY)*.1;
+ depth.style.setProperty('--x',offsetX.toFixed(2)+'px');
+ depth.style.setProperty('--y',offsetY.toFixed(2)+'px');
+ const shell=depth.parentElement;
+ shell.style.setProperty('--bx',(offsetX*.55).toFixed(2)+'px');
+ shell.style.setProperty('--by',(offsetY*.25).toFixed(2)+'px');
+ frameId=Math.abs(targetX-offsetX)+Math.abs(targetY-offsetY)>.08?requestAnimationFrame(motionFrame):0;
+}
+function cueMotion(){if(!frameId&&!reduceMotion.matches)frameId=requestAnimationFrame(motionFrame);}
+addEventListener('pointermove',e=>{targetX=Math.max(-22,Math.min(22,(e.clientX-innerWidth/2)*.045));cueMotion();},{passive:true});
+addEventListener('scroll',()=>{targetY=Math.min(70,scrollY*.17);cueMotion();},{passive:true});
+render();
+</script></body></html>
