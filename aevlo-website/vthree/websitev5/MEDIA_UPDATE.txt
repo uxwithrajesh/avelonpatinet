@@ -1,0 +1,6 @@
+V3.5 media revision
+
+Source: V3.5 Client Content Review, not the repeated-image version.
+All original images retained. Nine Magnific creations were identified, but their source downloads were inaccessible in this environment, so none was substituted with an unrelated image.
+The supplied 1280x720 H.264 MP4 (5.04 seconds) replaces the previous running background, byte for byte. Native muted loop uses the full clip at normal playback speed; original story content and transitions are unchanged.
+Original image paths and all other page files are unchanged.
