@@ -1,0 +1,368 @@
+[
+  {
+    "width": 1440,
+    "nav": [
+      {
+        "id": "home",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "authority",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "goals",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "check",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "baseline",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "how",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "member-stories",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "running-feature",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "weekly",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "tracking",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "technology",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "rewards",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "membership",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "gift",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "service",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "standards",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "founder",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "start",
+        "delta": -0.0,
+        "active": true
+      }
+    ],
+    "apps": [
+      {
+        "role": "patient",
+        "active": "true",
+        "src": "../assets/patient-navigator.html",
+        "description": "Understand your health priorities, see today\u2019s actions and follow your progress."
+      },
+      {
+        "role": "navigator",
+        "active": "true",
+        "src": "../assets/care-navigator.html",
+        "description": "Help your navigator organise follow-ups and support you between consultations."
+      },
+      {
+        "role": "doctor",
+        "active": "true",
+        "src": "../assets/doctor-dashboard.html",
+        "description": "Give your physician a connected view of your clinical history, relevant trends and care plan."
+      }
+    ],
+    "errors": [],
+    "form": {
+      "step2": "Step 2 of 3",
+      "step3": "Step 3 of 3",
+      "complete": true,
+      "errors": []
+    }
+  },
+  {
+    "width": 1024,
+    "nav": [
+      {
+        "id": "home",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "authority",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "goals",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "check",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "baseline",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "how",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "member-stories",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "running-feature",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "weekly",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "tracking",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "technology",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "rewards",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "membership",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "gift",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "service",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "standards",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "founder",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "start",
+        "delta": 0,
+        "active": true
+      }
+    ],
+    "apps": [
+      {
+        "role": "patient",
+        "active": "true",
+        "src": "../assets/patient-navigator.html",
+        "description": "Understand your health priorities, see today\u2019s actions and follow your progress."
+      },
+      {
+        "role": "navigator",
+        "active": "true",
+        "src": "../assets/care-navigator.html",
+        "description": "Help your navigator organise follow-ups and support you between consultations."
+      },
+      {
+        "role": "doctor",
+        "active": "true",
+        "src": "../assets/doctor-dashboard.html",
+        "description": "Give your physician a connected view of your clinical history, relevant trends and care plan."
+      }
+    ],
+    "errors": [],
+    "form": {
+      "step2": "Step 2 of 3",
+      "step3": "Step 3 of 3",
+      "complete": true,
+      "errors": []
+    }
+  },
+  {
+    "width": 390,
+    "nav": [
+      {
+        "id": "home",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "authority",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "goals",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "check",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "baseline",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "how",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "member-stories",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "running-feature",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "weekly",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "tracking",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "technology",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "rewards",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "membership",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "gift",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "service",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "standards",
+        "delta": 0,
+        "active": true
+      },
+      {
+        "id": "founder",
+        "delta": -0.0,
+        "active": true
+      },
+      {
+        "id": "start",
+        "delta": -0.0,
+        "active": true
+      }
+    ],
+    "apps": [
+      {
+        "role": "patient",
+        "active": "true",
+        "src": "../assets/patient-navigator.html",
+        "description": "Understand your health priorities, see today\u2019s actions and follow your progress."
+      },
+      {
+        "role": "navigator",
+        "active": "true",
+        "src": "../assets/care-navigator.html",
+        "description": "Help your navigator organise follow-ups and support you between consultations."
+      },
+      {
+        "role": "doctor",
+        "active": "true",
+        "src": "../assets/doctor-dashboard.html",
+        "description": "Give your physician a connected view of your clinical history, relevant trends and care plan."
+      }
+    ],
+    "errors": [],
+    "form": {
+      "step2": "Step 2 of 3",
+      "step3": "Step 3 of 3",
+      "complete": true,
+      "errors": []
+    }
+  }
+]

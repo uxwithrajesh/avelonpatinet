@@ -1,0 +1,100 @@
+[
+  {
+    "page": "apply",
+    "width": 1440,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "contact",
+    "width": 1440,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "index",
+    "width": 1440,
+    "overflow": 0,
+    "errors": [],
+    "quiz_result": true,
+    "story_tabs": true
+  },
+  {
+    "page": "membership",
+    "width": 1440,
+    "overflow": 0,
+    "errors": [],
+    "five_plan": true,
+    "three_plan": true
+  },
+  {
+    "page": "programmes",
+    "width": 1440,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "apply",
+    "width": 390,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "contact",
+    "width": 390,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "index",
+    "width": 390,
+    "overflow": 0,
+    "errors": [],
+    "quiz_result": true,
+    "story_tabs": true
+  },
+  {
+    "page": "membership",
+    "width": 390,
+    "overflow": 0,
+    "errors": [],
+    "five_plan": true,
+    "three_plan": true
+  },
+  {
+    "page": "programmes",
+    "width": 390,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "apply",
+    "width": 1024,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "contact",
+    "width": 1024,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "index",
+    "width": 1024,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "membership",
+    "width": 1024,
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "page": "programmes",
+    "width": 1024,
+    "overflow": 0,
+    "errors": []
+  }
+]
